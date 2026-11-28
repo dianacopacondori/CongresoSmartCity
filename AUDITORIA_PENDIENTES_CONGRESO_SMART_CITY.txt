@@ -402,11 +402,14 @@ guardado restringido de C01. Correo, identificación y contraseña siguen fuera 
 este formulario; sus eventuales cambios requieren un flujo separado.
 
 M05. Funciones admin de asistentes/colaboradores/ponentes incompletas.
-Evidencia: AsistenteServlet solo lista, suspende o borra; ColaboradorServicio y DAO
-existen, pero no hay controlador/vistas para gestionar colaboradores, instructores y
-ponentes, sus actividades asignadas y estados. Tampoco hay interfaz para salas.
-Modificar: CRUD con DTOs, permisos de admin, validaciones, protección de asignaciones
-existentes y búsquedas por institución/empresa/código según PDF.
+Mitigación parcial (integración selectiva de JohannRamos, 28 de noviembre de 2026):
+hay interfaz de administración para salas y colaboradores, instructores y ponentes,
+con formularios validados, CSRF, contraseñas BCrypt, baja lógica de colaboradores,
+búsqueda y protección de asignaciones existentes. Se rechazó reducir la capacidad
+de una sala por debajo del cupo de sus actividades. Falta cubrir las actividades
+asignadas de los colaboradores, el resto de funciones admin de asistentes y acordar
+si se requiere empresa como dato nuevo (no se aplicó migración de esquema). M05
+permanece pendiente hasta cerrar estos puntos.
 
 M06. Administración de actividades no impone ventana de cambios ni reglas completas.
 Evidencia: AdminActividadController permite editar/cancelar con POST sin comprobar

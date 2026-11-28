@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -36,7 +37,7 @@ public class SalaServicio {
      * @return la sala creada
      */
     public Sala crearSala(Sala sala) {
-        return salaDAO.save(sala);
+        return salaDAO.saveAndFlush(sala);
     }
 
     /**
@@ -47,10 +48,19 @@ public class SalaServicio {
      * @throws IllegalArgumentException si la sala no existe
      */
     public Sala actualizarSala(Sala sala) {
-        if (!salaDAO.existsById(sala.getCodigo())) {
-            throw new IllegalArgumentException("La sala no existe");
+        return actualizarSala(sala.getCodigo(), sala);
+    }
+
+    public Sala actualizarSala(Long codigo, Sala datos) {
+        Sala existente = salaDAO.findById(codigo)
+                .orElseThrow(() -> new IllegalArgumentException("La sala no existe"));
+        if (existente.getActividades().stream().anyMatch(a -> a.getCupo() > datos.getCapacidad())) {
+            throw new IllegalArgumentException("La capacidad no puede ser inferior al cupo de actividades asignadas");
         }
-        return salaDAO.save(sala);
+        existente.setNombre(datos.getNombre());
+        existente.setCapacidad(datos.getCapacidad());
+        existente.setUbicacion(datos.getUbicacion());
+        return salaDAO.saveAndFlush(existente);
     }
 
     /**
@@ -87,6 +97,17 @@ public class SalaServicio {
      */
     public List<Sala> obtenerTodasLasSalas() {
         return salaDAO.findAll();
+    }
+
+    public List<Sala> buscarSalas(String busqueda) {
+        String texto = busqueda == null ? "" : busqueda.trim().toLowerCase(Locale.ROOT);
+        if (texto.isEmpty()) return salaDAO.findAll();
+        return salaDAO.findAll().stream()
+                .filter(sala -> sala.getCodigo().toString().equals(texto)
+                        || sala.getNombre().toLowerCase(Locale.ROOT).contains(texto)
+                        || sala.getUbicacion() != null
+                        && sala.getUbicacion().toLowerCase(Locale.ROOT).contains(texto))
+                .toList();
     }
 
     /**
