@@ -489,10 +489,12 @@ Ajustar los demás textos/acciones según estados verdaderos y
 ocultar o deshabilitar funciones inconclusas hasta resolver los pendientes A02-A08.
 
 B02. Documentación de operación y despliegue incompleta o dispersa.
-Evidencia: no se localizó manual general del portal ni migraciones SQL versionadas;
-el PDF solicita manual, instalación y evidencias. Modificar: guía Spring Boot/Java 17,
-variables de entorno, PostgreSQL, perfiles, datos ficticios, migraciones, pruebas y
-demostración paso a paso. No incorporar el párrafo ajeno de inmuebles.
+Evidencia: no se localizó manual general del portal; el PDF solicita manual, instalación y
+evidencias. Avance del 28 de noviembre: ya hay migraciones SQL versionadas en
+src/main/resources/db/migracion, documentación del Capítulo 3 (mantenimiento, respaldos,
+restauración y SHA-256), scripts de respaldo/restauración y README de entrega. Falta el
+manual completo de uso del portal, guía Spring Boot/Java 17 y demostración paso a paso.
+No incorporar el párrafo ajeno de inmuebles.
 
 B03. Código auxiliar y mensajes heredados necesitan depuración técnica.
 Evidencia: FiltroSeguridad es clase vacía; hay métodos alias/placeholder y comentarios

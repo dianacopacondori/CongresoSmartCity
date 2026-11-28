@@ -1,0 +1,36 @@
+2026-11-27 12:55:19.848 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-11-27 12:55:19.966 [main] INFO  c.c.CongresoSmartCityApplication - Starting CongresoSmartCityApplication using Java 24 with PID 9280 (C:\Diana\GestorCongresoSmartCity\target\classes started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-27 12:55:19.969 [main] INFO  c.c.CongresoSmartCityApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-27 12:55:21.506 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-27 12:55:21.691 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 166 ms. Found 11 JPA repository interfaces.
+2026-11-27 12:55:23.037 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-27 12:55:23.048 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-27 12:55:23.052 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-27 12:55:23.052 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-11-27 12:55:23.173 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-11-27 12:55:23.174 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3108 ms
+2026-11-27 12:55:23.356 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-27 12:55:23.733 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3b9ac754
+2026-11-27 12:55:23.736 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-27 12:55:23.953 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-27 12:55:24.149 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.3.1.Final
+2026-11-27 12:55:24.241 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-11-27 12:55:24.844 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-27 12:55:25.175 [main] WARN  o.h.boot.model.internal.EntityBinder - HHH000457: Joined inheritance hierarchy [com.congreso.modelo.Actividad] defined explicit @DiscriminatorColumn.  Legacy Hibernate behavior was to ignore the @DiscriminatorColumn.  However, as part of issue HHH-6911 we now apply the explicit @DiscriminatorColumn.  If you would prefer the legacy behavior, enable the `hibernate.discriminator.ignore_explicit_for_joined` setting (hibernate.discriminator.ignore_explicit_for_joined=true)
+2026-11-27 12:55:26.795 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-27 12:55:26.873 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-27 12:55:27.495 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-27 12:55:29.224 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-27 12:55:29.491 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-27 12:55:29.885 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7a9ad451, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@78682201, org.springframework.security.web.context.SecurityContextHolderFilter@764b7ff7, org.springframework.security.web.header.HeaderWriterFilter@234a8c1f, org.springframework.web.filter.CorsFilter@7d7a0e06, org.springframework.security.web.csrf.CsrfFilter@3d2bb013, org.springframework.security.web.authentication.logout.LogoutFilter@3b60efd8, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@6391313a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@16d8a25e, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3bd6ce4e, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2c3f9229, org.springframework.security.web.access.ExceptionTranslationFilter@18211894, org.springframework.security.web.access.intercept.AuthorizationFilter@559ac87f]
+2026-11-27 12:55:30.349 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-11-27 12:55:30.387 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-11-27 12:55:30.397 [main] INFO  c.c.CongresoSmartCityApplication - Started CongresoSmartCityApplication in 11.507 seconds (process running for 12.328)
+2026-11-27 12:56:16.265 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27 12:56:16.268 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-27 12:56:16.271 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2026-11-27 12:56:16.309 [http-nio-8080-exec-1] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-27 12:56:16.353 [http-nio-8080-exec-1] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-27 13:31:29.345 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-27 13:31:29.351 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-11-27 13:31:29.361 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
