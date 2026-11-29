@@ -494,8 +494,11 @@ ingresados. Modificar: formulario/servicio de recuperación por token de un solo
 y expiración; conservar campos no secretos y errores por campo; proteger el envío.
 Avance en rama Hussein: el registro vuelve al formulario con BindingResult, muestra
 los errores por campo y conserva los datos no secretos; nunca rellena la contraseña
-después de una validación fallida. Se agregó prueba de formulario inválido. Sigue
-pendiente el restablecimiento de contraseña mediante token de un solo uso y expiración.
+después de una validación fallida. Se agregó prueba de formulario inválido. Avance del
+29 de noviembre: validadores de registro con mensajes propios (DNI de 8 dígitos,
+mínimo 3 caracteres en nombres y apellidos, edad obligatoria y mínima de 16 años),
+agrupados para no afectar el alta de otros roles. Sigue pendiente el restablecimiento
+de contraseña mediante token de un solo uso y expiración.
 
 M10. Consultas/listados con posibles problemas de rendimiento y carga perezosa.
 Evidencia: vistas admin acceden a pago.asistente/inscripcion y asistencia.actividad,

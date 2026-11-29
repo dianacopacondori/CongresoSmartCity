@@ -37,6 +37,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 
 @WebMvcTest({InscripcionServlet.class, PagoServlet.class, AsistenteServlet.class,
         AsistenciaServlet.class, ReporteServlet.class})
@@ -70,7 +71,11 @@ class PlantillasPendientesVistaTest {
         for (String ruta : List.of("/inscripciones/nueva", "/inscripciones/confirmacion",
                 "/inscripciones/mi-agenda", "/asistentes/mi-perfil", "/pagos/nuevo",
                 "/pagos/confirmacion", "/pagos/mis-pagos", "/asistencias/mis-asistencias")) {
-            mvc.perform(get(ruta).session(session)).andExpect(status().isOk());
+            mvc.perform(get(ruta).session(session))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(not(containsString(">Iniciar sesión<"))))
+                    .andExpect(content().string(not(containsString(">Registrarse<"))))
+                    .andExpect(content().string(containsString("href=\"/dashboard-asistente\"")));
         }
     }
 

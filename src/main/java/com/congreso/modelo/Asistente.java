@@ -2,8 +2,10 @@ package com.congreso.modelo;
 
 import com.congreso.modelo.enums.ModalidadPago;
 import jakarta.persistence.*;
+import com.congreso.validacion.Registro;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +27,7 @@ public class Asistente extends Usuario {
     @Size(max = 100, message = "La empresa no puede exceder 100 caracteres")
     private String empresa;
 
+    @NotNull(message = "Debe indicar su edad", groups = Registro.class)
     @Min(value = 16, message = "La edad mínima es 16 años")
     @Max(value = 100, message = "La edad máxima es 100 años")
     private Integer edad;

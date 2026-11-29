@@ -51,6 +51,7 @@ class UsuarioServletTest {
                         .param("nombres", "Ana")
                         .param("apellidos", "Pérez")
                         .param("identificacion", "12345678")
+                        .param("edad", "20")
                         .param("correo", "ana@example.com")
                         .param("contrasena", "password123")
                         .param("rol", "ADMINISTRADOR")
@@ -80,6 +81,47 @@ class UsuarioServletTest {
                         "apellidos", org.hamcrest.Matchers.is("Quispe"))))
                 .andExpect(model().attribute("usuario", org.hamcrest.Matchers.hasProperty(
                         "contrasena", org.hamcrest.Matchers.nullValue())));
+
+        verify(usuarioServicio, never()).registrarUsuario(any());
+    }
+
+    @Test
+    void registroMuestraMensajesPropiosDeCadaValidador() throws Exception {
+        mvc.perform(post("/usuarios/registro")
+                        .param("nombres", "An")
+                        .param("apellidos", "Pe")
+                        .param("identificacion", "12345")
+                        .param("edad", "15")
+                        .param("correo", "ana@example.com")
+                        .param("contrasena", "password123"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("registro"))
+                .andExpect(model().attributeHasFieldErrors("usuario",
+                        "nombres", "apellidos", "identificacion", "edad"))
+                .andExpect(model().attribute("org.springframework.validation.BindingResult.usuario",
+                        org.hamcrest.Matchers.hasProperty("allErrors", org.hamcrest.Matchers.hasItems(
+                                org.hamcrest.Matchers.hasProperty("defaultMessage",
+                                        org.hamcrest.Matchers.is("Los nombres deben tener al menos 3 caracteres")),
+                                org.hamcrest.Matchers.hasProperty("defaultMessage",
+                                        org.hamcrest.Matchers.is("Los apellidos deben tener al menos 3 caracteres")),
+                                org.hamcrest.Matchers.hasProperty("defaultMessage",
+                                        org.hamcrest.Matchers.is("El DNI debe tener exactamente 8 dígitos")),
+                                org.hamcrest.Matchers.hasProperty("defaultMessage",
+                                        org.hamcrest.Matchers.is("La edad mínima es 16 años"))))));
+
+        verify(usuarioServicio, never()).registrarUsuario(any());
+    }
+
+    @Test
+    void registroExigeEdad() throws Exception {
+        mvc.perform(post("/usuarios/registro")
+                        .param("nombres", "Ana")
+                        .param("apellidos", "Pérez")
+                        .param("identificacion", "12345678")
+                        .param("correo", "ana@example.com")
+                        .param("contrasena", "password123"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("usuario", "edad"));
 
         verify(usuarioServicio, never()).registrarUsuario(any());
     }

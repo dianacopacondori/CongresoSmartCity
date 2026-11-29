@@ -2,9 +2,11 @@ package com.congreso.modelo;
 
 import com.congreso.modelo.enums.EstadoUsuario;
 import com.congreso.modelo.enums.RolUsuario;
+import com.congreso.validacion.Registro;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 
@@ -26,16 +28,19 @@ public abstract class Usuario {
 
     @NotBlank(message = "Los nombres son obligatorios")
     @Size(max = 100, message = "Los nombres no pueden exceder 100 caracteres")
+    @Size(min = 3, message = "Los nombres deben tener al menos 3 caracteres", groups = Registro.class)
     @Column(nullable = false)
     private String nombres;
 
     @NotBlank(message = "Los apellidos son obligatorios")
     @Size(max = 100, message = "Los apellidos no pueden exceder 100 caracteres")
+    @Size(min = 3, message = "Los apellidos deben tener al menos 3 caracteres", groups = Registro.class)
     @Column(nullable = false)
     private String apellidos;
 
     @NotBlank(message = "La identificación es obligatoria")
     @Size(max = 20, message = "La identificación no puede exceder 20 caracteres")
+    @Pattern(regexp = "\\d{8}", message = "El DNI debe tener exactamente 8 dígitos", groups = Registro.class)
     @Column(nullable = false, unique = true)
     private String identificacion;
 
