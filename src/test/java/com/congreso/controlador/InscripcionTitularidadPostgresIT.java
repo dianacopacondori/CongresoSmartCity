@@ -23,10 +23,12 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.sql.DataSource;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.YearMonth;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -151,6 +153,26 @@ class InscripcionTitularidadPostgresIT {
         em.clear();
         assertEquals(1, em.find(Inscripcion.class, propia.getCodigo()).getActividades().size());
         assertEquals(1, em.find(Ponencia.class, ponencia.getCodigo()).getInscritos());
+    }
+
+    @Test
+    void calendarioSoloMuestraActividadPersistidaAlTitular() throws Exception {
+        mvc.perform(post("/actividades/inscribir/{id}", ponencia.getCodigo())
+                        .with(user(titular.getCorreo()).roles("ASISTENTE")).with(csrf()))
+                .andExpect(status().is3xxRedirection());
+        em.flush();
+        em.clear();
+
+        String mes = YearMonth.from(ponencia.getFecha()).toString();
+        mvc.perform(get("/inscripciones/mi-agenda").with(user(titular.getCorreo()).roles("ASISTENTE"))
+                        .param("vista", "calendario").param("mes", mes))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Prueba de titularidad")));
+        mvc.perform(get("/inscripciones/mi-agenda").with(user(otra.getCorreo()).roles("ASISTENTE"))
+                        .param("vista", "calendario").param("mes", mes))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("Prueba de titularidad"))))
+                .andExpect(content().string(containsString("No tienes actividades inscritas en este mes")));
     }
 
     private Asistente asistente() {

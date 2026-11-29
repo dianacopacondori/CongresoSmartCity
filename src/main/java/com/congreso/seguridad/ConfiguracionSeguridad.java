@@ -48,7 +48,7 @@ public class ConfiguracionSeguridad {
                         "/inscripciones/admin/**", "/inscripciones/confirmar/**",
                         "/asistencias/admin/**", "/asistencias/registrar",
                         "/reportes/**").hasRole("ADMINISTRADOR")
-                .requestMatchers("/dashboard-asistente").hasRole("ASISTENTE")
+                .requestMatchers("/dashboard-asistente", "/inscripciones/mi-agenda").hasRole("ASISTENTE")
                 .requestMatchers("/actividades/inscribir/**").hasRole("ASISTENTE")
                 .requestMatchers("/inscripciones/agregar-actividad").hasRole("ASISTENTE")
                 .requestMatchers("/asistentes/mi-perfil", "/fotocheck/mi-fotocheck",
