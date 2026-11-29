@@ -1,6 +1,9 @@
 package com.congreso.controlador;
 
 import com.congreso.dao.UsuarioDAO;
+import com.congreso.modelo.Administrador;
+import com.congreso.modelo.Asistente;
+import com.congreso.modelo.enums.RolUsuario;
 import com.congreso.seguridad.ConfiguracionSeguridad;
 import com.congreso.servicio.ActividadServicio;
 import com.congreso.servicio.AsistenciaServicio;
@@ -13,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
@@ -50,6 +54,42 @@ class NavbarPublicaVistaTest {
         assertTrue(html.contains("navbar-expand-lg"));
         assertTrue(html.indexOf("</nav>") < html.indexOf("id=\"menuPublico\""),
                 "El panel móvil debe estar fuera de la barra de navegación de escritorio");
+    }
+
+    @Test
+    void asistenteConSesionNoVeAccesosPublicosYElLogoVaASuPanel() throws Exception {
+        when(actividadServicio.obtenerActividadesActivas()).thenReturn(List.of());
+        when(colaboradorServicio.listarPonentes()).thenReturn(List.of());
+
+        Asistente asistente = new Asistente();
+        asistente.setRol(RolUsuario.ASISTENTE);
+        MockHttpSession sesion = new MockHttpSession();
+        sesion.setAttribute("usuario", asistente);
+        sesion.setAttribute("rol", RolUsuario.ASISTENTE);
+
+        mvc.perform(get("/").session(sesion))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString(">Iniciar sesión<"))))
+                .andExpect(content().string(not(containsString(">Registrarse<"))))
+                .andExpect(content().string(containsString("href=\"/dashboard-asistente\"")))
+                .andExpect(content().string(containsString(">Mi panel<")));
+    }
+
+    @Test
+    void administradorConSesionElLogoVaAlPanelAdministrativo() throws Exception {
+        when(actividadServicio.obtenerActividadesActivas()).thenReturn(List.of());
+        when(colaboradorServicio.listarPonentes()).thenReturn(List.of());
+
+        Administrador administrador = new Administrador();
+        administrador.setRol(RolUsuario.ADMINISTRADOR);
+        MockHttpSession sesion = new MockHttpSession();
+        sesion.setAttribute("usuario", administrador);
+        sesion.setAttribute("rol", RolUsuario.ADMINISTRADOR);
+
+        mvc.perform(get("/").session(sesion))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString(">Registrarse<"))))
+                .andExpect(content().string(containsString("href=\"/admin/dashboard\"")));
     }
 
     @Test

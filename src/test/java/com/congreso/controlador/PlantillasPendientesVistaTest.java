@@ -30,12 +30,14 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Optional;
 
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 
 @WebMvcTest({InscripcionServlet.class, PagoServlet.class, AsistenteServlet.class,
         AsistenciaServlet.class, ReporteServlet.class})
@@ -60,6 +62,7 @@ class PlantillasPendientesVistaTest {
         usuario.setApellidos("Pérez");
         MockHttpSession session = new MockHttpSession();
         session.setAttribute("usuario", usuario);
+        when(asistenteDAO.findByCorreo("user")).thenReturn(Optional.of(usuario));
         when(asistenteServicio.buscarPerfilPropio("user")).thenReturn(usuario);
         when(pagoServicio.estadoParticipacion("user"))
                 .thenReturn(new EstadoParticipacion("SIN INSCRIPCIÓN", "SIN PAGOS", Paso.CREAR_INSCRIPCION, null));
@@ -68,7 +71,11 @@ class PlantillasPendientesVistaTest {
         for (String ruta : List.of("/inscripciones/nueva", "/inscripciones/confirmacion",
                 "/inscripciones/mi-agenda", "/asistentes/mi-perfil", "/pagos/nuevo",
                 "/pagos/confirmacion", "/pagos/mis-pagos", "/asistencias/mis-asistencias")) {
-            mvc.perform(get(ruta).session(session)).andExpect(status().isOk());
+            mvc.perform(get(ruta).session(session))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(not(containsString(">Iniciar sesión<"))))
+                    .andExpect(content().string(not(containsString(">Registrarse<"))))
+                    .andExpect(content().string(containsString("href=\"/dashboard-asistente\"")));
         }
     }
 
@@ -130,7 +137,8 @@ class PlantillasPendientesVistaTest {
         reporte.setResultados(List.of("Ana Pérez"));
         when(asistenteServicio.obtenerTodosLosAsistentes()).thenReturn(List.of(asistente));
         when(inscripcionServicio.listarTodasLasInscripciones()).thenReturn(List.of(inscripcion));
-        when(pagoServicio.obtenerTodosLosPagos()).thenReturn(List.of(pago));
+        // M02: el controlador usa los filtros, incluso cuando no se proporcionan parámetros.
+        when(pagoServicio.filtrarPagos(null, null)).thenReturn(List.of(pago));
         when(asistenciaServicio.obtenerTodasLasAsistencias()).thenReturn(List.of(asistencia));
         when(reporteServicio.obtenerTodosLosReportes()).thenReturn(List.of(reporte));
         when(reporteServicio.generarReporte("ASISTENTES", null, null, null)).thenReturn(reporte);

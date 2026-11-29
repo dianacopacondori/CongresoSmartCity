@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<th:block th:fragment="navbar">
+<th:block th:fragment="navbar"
+          th:with="conSesion=${session.usuario != null},
+                   esAdmin=${session.rol != null and session.rol.name() == 'ADMINISTRADOR'},
+                   destinoPanel=${conSesion ? (esAdmin ? '/admin/dashboard' : '/dashboard-asistente') : '/'}">
 <nav class="navbar navbar-expand-lg navbar-light public-navbar fixed-top">
   <div class="container">
-    <a class="navbar-brand" th:href="@{/}" href="../templates/index.html">
+    <a class="navbar-brand" th:href="@{${destinoPanel}}" href="/">
       <span class="brand-mark">SC<span>.</span></span>
       <span>Smart City Congress</span>
     </a>
@@ -17,15 +20,18 @@
 
     <div class="collapse navbar-collapse">
       <ul class="navbar-nav ms-auto align-items-lg-center">
-        <li class="nav-item"><a class="nav-link" th:href="@{/}" href="index.html">Inicio</a></li>
-        <li class="nav-item"><a class="nav-link" th:href="@{/actividades}" href="actividades.html">Actividades</a></li>
-        <li class="nav-item"><a class="nav-link" th:href="@{/ponentes}" href="#">Ponentes</a></li>
-        <li class="nav-item"><a class="nav-link" th:href="@{/contacto}" href="#">Contacto</a></li>
-        <li class="nav-item ms-lg-2">
-          <a class="btn btn-outline-primary btn-sm" th:href="@{/usuarios/login}" href="login.html">Iniciar sesión</a>
+        <li class="nav-item"><a class="nav-link" th:href="@{${destinoPanel}}" href="/">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/actividades}" href="/actividades">Actividades</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/ponentes}" href="/ponentes">Ponentes</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/contacto}" href="/contacto">Contacto</a></li>
+        <li class="nav-item ms-lg-2" th:if="${conSesion}">
+          <a class="btn btn-outline-primary btn-sm" th:href="@{${destinoPanel}}">Mi panel</a>
         </li>
-        <li class="nav-item ms-lg-2">
-          <a class="btn btn-primary btn-sm" th:href="@{/usuarios/registro}" href="registro.html">Registrarse</a>
+        <li class="nav-item ms-lg-2" th:if="${!conSesion}">
+          <a class="btn btn-outline-primary btn-sm" th:href="@{/usuarios/login}" href="/usuarios/login">Iniciar sesión</a>
+        </li>
+        <li class="nav-item ms-lg-2" th:if="${!conSesion}">
+          <a class="btn btn-primary btn-sm" th:href="@{/usuarios/registro}" href="/usuarios/registro">Registrarse</a>
         </li>
       </ul>
     </div>
@@ -38,13 +44,14 @@
     </div>
     <div class="offcanvas-body">
       <nav class="nav flex-column gap-1">
-        <a class="nav-link" th:href="@{/}" href="index.html">Inicio</a>
-        <a class="nav-link" th:href="@{/actividades}" href="actividades.html">Actividades</a>
-        <a class="nav-link" th:href="@{/ponentes}" href="#">Ponentes</a>
-        <a class="nav-link" th:href="@{/contacto}" href="#">Contacto</a>
+        <a class="nav-link" th:href="@{${destinoPanel}}" href="/">Inicio</a>
+        <a class="nav-link" th:href="@{/actividades}" href="/actividades">Actividades</a>
+        <a class="nav-link" th:href="@{/ponentes}" href="/ponentes">Ponentes</a>
+        <a class="nav-link" th:href="@{/contacto}" href="/contacto">Contacto</a>
+        <a th:if="${conSesion}" class="btn btn-outline-primary" th:href="@{${destinoPanel}}">Mi panel</a>
         <hr>
-        <a class="btn btn-outline-primary" th:href="@{/usuarios/login}" href="login.html">Iniciar sesión</a>
-        <a class="btn btn-primary" th:href="@{/usuarios/registro}" href="registro.html">Registrarse</a>
+        <a th:if="${!conSesion}" class="btn btn-outline-primary" th:href="@{/usuarios/login}" href="/usuarios/login">Iniciar sesión</a>
+        <a th:if="${!conSesion}" class="btn btn-primary" th:href="@{/usuarios/registro}" href="/usuarios/registro">Registrarse</a>
       </nav>
     </div>
   </div>

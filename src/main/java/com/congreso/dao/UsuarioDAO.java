@@ -28,6 +28,8 @@ public interface UsuarioDAO extends JpaRepository<Usuario, Long>{
      */
     Optional<Usuario> findByCorreo(String correo);
 
+    Optional<Usuario> findByCorreoIgnoreCase(String correo);
+
     /**
      * Busca un usuario por su identificación (DNI/RUC).
      *

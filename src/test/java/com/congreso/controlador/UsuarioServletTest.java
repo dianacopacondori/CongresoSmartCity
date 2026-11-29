@@ -12,6 +12,8 @@ import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.mockito.Mockito.never;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -49,6 +51,7 @@ class UsuarioServletTest {
                         .param("nombres", "Ana")
                         .param("apellidos", "Pérez")
                         .param("identificacion", "12345678")
+                        .param("edad", "20")
                         .param("correo", "ana@example.com")
                         .param("contrasena", "password123")
                         .param("rol", "ADMINISTRADOR")
@@ -61,5 +64,65 @@ class UsuarioServletTest {
         assertInstanceOf(Asistente.class, captor.getValue());
         assertEquals(RolUsuario.ASISTENTE, captor.getValue().getRol());
         assertNull(captor.getValue().getCodigo());
+    }
+
+    @Test
+    void registroInvalidoConservaCamposNoSecretosYErrores() throws Exception {
+        mvc.perform(post("/usuarios/registro")
+                        .param("nombres", "")
+                        .param("apellidos", "Quispe")
+                        .param("identificacion", "87654321")
+                        .param("correo", "correo-invalido")
+                        .param("contrasena", "corta"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("registro"))
+                .andExpect(model().attributeHasFieldErrors("usuario", "nombres", "correo", "contrasena"))
+                .andExpect(model().attribute("usuario", org.hamcrest.Matchers.hasProperty(
+                        "apellidos", org.hamcrest.Matchers.is("Quispe"))))
+                .andExpect(model().attribute("usuario", org.hamcrest.Matchers.hasProperty(
+                        "contrasena", org.hamcrest.Matchers.nullValue())));
+
+        verify(usuarioServicio, never()).registrarUsuario(any());
+    }
+
+    @Test
+    void registroMuestraMensajesPropiosDeCadaValidador() throws Exception {
+        mvc.perform(post("/usuarios/registro")
+                        .param("nombres", "An")
+                        .param("apellidos", "Pe")
+                        .param("identificacion", "12345")
+                        .param("edad", "15")
+                        .param("correo", "ana@example.com")
+                        .param("contrasena", "password123"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("registro"))
+                .andExpect(model().attributeHasFieldErrors("usuario",
+                        "nombres", "apellidos", "identificacion", "edad"))
+                .andExpect(model().attribute("org.springframework.validation.BindingResult.usuario",
+                        org.hamcrest.Matchers.hasProperty("allErrors", org.hamcrest.Matchers.hasItems(
+                                org.hamcrest.Matchers.hasProperty("defaultMessage",
+                                        org.hamcrest.Matchers.is("Los nombres deben tener al menos 3 caracteres")),
+                                org.hamcrest.Matchers.hasProperty("defaultMessage",
+                                        org.hamcrest.Matchers.is("Los apellidos deben tener al menos 3 caracteres")),
+                                org.hamcrest.Matchers.hasProperty("defaultMessage",
+                                        org.hamcrest.Matchers.is("El DNI debe tener exactamente 8 dígitos")),
+                                org.hamcrest.Matchers.hasProperty("defaultMessage",
+                                        org.hamcrest.Matchers.is("La edad mínima es 16 años"))))));
+
+        verify(usuarioServicio, never()).registrarUsuario(any());
+    }
+
+    @Test
+    void registroExigeEdad() throws Exception {
+        mvc.perform(post("/usuarios/registro")
+                        .param("nombres", "Ana")
+                        .param("apellidos", "Pérez")
+                        .param("identificacion", "12345678")
+                        .param("correo", "ana@example.com")
+                        .param("contrasena", "password123"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("usuario", "edad"));
+
+        verify(usuarioServicio, never()).registrarUsuario(any());
     }
 }

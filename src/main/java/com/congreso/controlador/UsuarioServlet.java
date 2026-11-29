@@ -4,14 +4,15 @@ import com.congreso.modelo.Asistente;
 import com.congreso.modelo.Usuario;
 import com.congreso.modelo.enums.RolUsuario;
 import com.congreso.servicio.UsuarioServicio;
+import com.congreso.validacion.Registro;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.WebDataBinder;
 
 /**
@@ -46,7 +47,9 @@ public class UsuarioServlet {
      */
     @GetMapping("/registro")
     public String mostrarRegistro(Model model) {
-        model.addAttribute("usuario", new Asistente());
+        if (!model.containsAttribute("usuario")) {
+            model.addAttribute("usuario", new Asistente());
+        }
         return "registro";
     }
 
@@ -58,12 +61,15 @@ public class UsuarioServlet {
      * @return redirección a la página de login
      */
     @PostMapping("/registro")
-    public String procesarRegistro(@Valid @ModelAttribute("usuario") Asistente usuario,
+    public String procesarRegistro(@Validated(Registro.class) @ModelAttribute("usuario") Asistente usuario,
                                    BindingResult errores,
+                                   Model model,
                                    RedirectAttributes redirectAttributes) {
         if (errores.hasErrors()) {
-            redirectAttributes.addFlashAttribute("error", "Revisa los datos del formulario");
-            return "redirect:/usuarios/registro";
+            // M09: conservar campos no secretos y mostrar errores por campo.
+            usuario.setContrasena(null);
+            model.addAttribute("error", "Corrige los campos señalados para continuar");
+            return "registro";
         }
         try {
             usuario.setCodigo(null);
@@ -72,8 +78,9 @@ public class UsuarioServlet {
             redirectAttributes.addFlashAttribute("mensaje", "Registro exitoso. Por favor inicie sesión.");
             return "redirect:/usuarios/login";
         } catch (IllegalArgumentException e) {
-            redirectAttributes.addFlashAttribute("error", e.getMessage());
-            return "redirect:/usuarios/registro";
+            usuario.setContrasena(null);
+            model.addAttribute("error", e.getMessage());
+            return "registro";
         }
     }
 
