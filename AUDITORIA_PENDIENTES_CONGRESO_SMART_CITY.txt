@@ -1,10 +1,13 @@
 AUDITORÍA DE PENDIENTES - CONGRESO INTERNACIONAL SMART CITY
 Fecha de revisión: 16 de noviembre de 2026
 Segunda revisión: 16 de noviembre de 2026; se precisaron hallazgos no demostrados.
-Última actualización: 29 de noviembre de 2026; merge de la rama Hussein en Diana.
+Última actualización: 29 de noviembre de 2026; merges de Hussein y Estif en Diana.
 Se cerraron A09, M01, C06, A04, A10, A08, C04, C05, A11, A06, A07 (rama Diana) y M02,
-M03, B02 (rama Hussein). Las menciones al fallo de ConfiguracionSecretoTest en
-verificaciones anteriores son históricas: quedó resuelto con C06.
+M03, B02 (rama Hussein). Estif aportó CRUD de salas y colaboradores, agenda calendario
+y mitigaciones parciales de M05/M06/M09/M13/B01/B03. Los únicos conflictos del merge
+estuvieron en logs generados; se conservaron las entradas de ambas ramas. Las menciones
+al fallo de ConfiguracionSecretoTest en verificaciones anteriores son históricas:
+quedó resuelto con C06.
 Proyecto: CongresoSmartCity (Java 17, Spring Boot, Thymeleaf, Spring Security, JPA y PostgreSQL)
 
 AVANCE DE LA RAMA HUSSEIN - 28 DE NOVIEMBRE DE 2026
@@ -43,7 +46,7 @@ Total tras revisión: 34 hallazgos (6 críticos, 12 altos, 13 medios y 3 bajos).
 Estado al 29 de noviembre de 2026: 21 completados (C01-C06, A01, A04-A08, A09-A11,
 M01-M04, M08 y B02), 13 pendientes (A02, A03, A12, M05-M07, M09-M13, B01 y B03,
 algunos con mitigación parcial). El total sigue siendo 34 hallazgos (6 críticos,
-12 altos, 13 medios, 3 bajos). Tras el merge se ejecutó la suite completa: 213 pruebas,
+12 altos, 13 medios, 3 bajos). Tras los merges se ejecutó la suite completa: 230 pruebas,
 0 fallos, 0 errores.
 
 ESTADO QUE YA EXISTE
@@ -434,11 +437,14 @@ guardado restringido de C01. Correo, identificación y contraseña siguen fuera 
 este formulario; sus eventuales cambios requieren un flujo separado.
 
 M05. Funciones admin de asistentes/colaboradores/ponentes incompletas.
-Evidencia: AsistenteServlet solo lista, suspende o borra; ColaboradorServicio y DAO
-existen, pero no hay controlador/vistas para gestionar colaboradores, instructores y
-ponentes, sus actividades asignadas y estados. Tampoco hay interfaz para salas.
-Modificar: CRUD con DTOs, permisos de admin, validaciones, protección de asignaciones
-existentes y búsquedas por institución/empresa/código según PDF.
+Mitigación parcial (integración selectiva de JohannRamos, 28 de noviembre de 2026):
+hay interfaz de administración para salas y colaboradores, instructores y ponentes,
+con formularios validados, CSRF, contraseñas BCrypt, baja lógica de colaboradores,
+búsqueda y protección de asignaciones existentes. Se rechazó reducir la capacidad
+de una sala por debajo del cupo de sus actividades. Falta cubrir las actividades
+asignadas de los colaboradores, el resto de funciones admin de asistentes y acordar
+si se requiere empresa como dato nuevo (no se aplicó migración de esquema). M05
+permanece pendiente hasta cerrar estos puntos.
 
 M06. [PARCIAL - 28 de noviembre de 2026] Administración de actividades no impone
 ventana de cambios ni reglas completas.

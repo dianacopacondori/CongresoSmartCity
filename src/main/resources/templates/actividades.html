@@ -29,6 +29,10 @@
   </section>
 
   <div class="container activities-content">
+    <div th:if="${esAsistente}" class="d-flex flex-wrap gap-3 mb-3">
+      <a th:href="@{/dashboard-asistente}">← Mi panel</a>
+      <a th:href="@{/inscripciones/mi-agenda}">Mi agenda</a>
+    </div>
     <div th:if="${mensaje}" class="alert alert-success" role="status" th:text="${mensaje}"></div>
     <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
     <p th:if="${!puedeInscribir and esAsistente}" class="alert alert-info">Para elegir actividades necesitas una inscripción confirmada con el pago simulado completo. <a th:href="@{/dashboard-asistente}">Consulta tu siguiente paso</a>.</p>

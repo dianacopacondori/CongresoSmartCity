@@ -22,6 +22,8 @@
   <nav class="admin-top-links" aria-label="Accesos rápidos">
     <a th:href="@{/admin/dashboard}" href="dashboard-admin.html">Inicio</a>
     <a th:href="@{/admin/actividades}" href="admin-actividades.html">Actividades</a>
+    <a th:href="@{/admin/colaboradores}">Colaboradores</a>
+    <a th:href="@{/admin/salas}">Salas</a>
     <a th:href="@{/asistentes/admin/listar}" href="#">Asistentes</a>
     <a th:href="@{/pagos/admin/listar}" href="#">Pagos</a>
     <a th:href="@{/}" href="index.html">Sitio público</a>
@@ -74,6 +76,12 @@
         </svg>
       </span>
       <span>Actividades</span>
+    </a>
+    <a class="admin-side-link" th:href="@{/admin/colaboradores}">
+      <span class="side-icon" aria-hidden="true">C</span><span>Colaboradores</span>
+    </a>
+    <a class="admin-side-link" th:href="@{/admin/salas}">
+      <span class="side-icon" aria-hidden="true">S</span><span>Salas</span>
     </a>
     <a class="admin-side-link" th:href="@{/asistentes/admin/listar}" href="#">
       <span class="side-icon" aria-hidden="true">

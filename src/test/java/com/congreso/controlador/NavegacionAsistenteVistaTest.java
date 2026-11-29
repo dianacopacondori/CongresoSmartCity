@@ -100,6 +100,37 @@ class NavegacionAsistenteVistaTest {
                 .andExpect(content().string(containsString("La inscripción está confirmada")));
     }
 
+    @Test
+    @WithMockUser(username = "ana@example.invalid", roles = "ASISTENTE")
+    void panelSinMenuPublicoTieneAccesosPersonalesYCierreDeSesionSeguro() throws Exception {
+        preparar(new EstadoParticipacion("CONFIRMADA", "PAGADO",
+                EstadoParticipacion.Paso.VER_AGENDA, 7L));
+        mvc.perform(get("/dashboard-asistente").session(sesion()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("public-navbar"))))
+                .andExpect(content().string(not(containsString("Registrarse"))))
+                .andExpect(content().string(containsString("aria-label=\"Navegación del asistente\"")))
+                .andExpect(content().string(containsString("href=\"/actividades\"")))
+                .andExpect(content().string(containsString("href=\"/inscripciones/mi-agenda\"")))
+                .andExpect(content().string(containsString("href=\"/pagos/mis-pagos\"")))
+                .andExpect(content().string(containsString("href=\"/asistentes/mi-perfil\"")))
+                .andExpect(content().string(containsString("href=\"/asistencias/mis-asistencias\"")))
+                .andExpect(content().string(containsString("href=\"/fotocheck/mi-fotocheck\"")))
+                .andExpect(content().string(containsString("action=\"/usuarios/logout\"")))
+                .andExpect(content().string(containsString("name=\"_csrf\"")));
+    }
+
+    @Test
+    @WithMockUser(username = "ana@example.invalid", roles = "ASISTENTE")
+    void panelPendienteMuestraSiguientePasoSinOfrecerFotocheck() throws Exception {
+        preparar(new EstadoParticipacion("PENDIENTE", "SIN PAGOS",
+                EstadoParticipacion.Paso.SIMULAR_PAGO, 7L));
+        mvc.perform(get("/dashboard-asistente").session(sesion()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/pagos/nuevo\"")))
+                .andExpect(content().string(not(containsString("href=\"/fotocheck/mi-fotocheck\""))));
+    }
+
     private void preparar(EstadoParticipacion estado) {
         when(pagos.estadoParticipacion("ana@example.invalid")).thenReturn(estado);
         when(inscripciones.obtenerAgendaPersonalizada(1L)).thenReturn(List.of());

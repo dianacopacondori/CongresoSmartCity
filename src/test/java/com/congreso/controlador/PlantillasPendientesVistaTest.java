@@ -30,6 +30,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Optional;
 
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -60,6 +61,7 @@ class PlantillasPendientesVistaTest {
         usuario.setApellidos("Pérez");
         MockHttpSession session = new MockHttpSession();
         session.setAttribute("usuario", usuario);
+        when(asistenteDAO.findByCorreo("user")).thenReturn(Optional.of(usuario));
         when(asistenteServicio.buscarPerfilPropio("user")).thenReturn(usuario);
         when(pagoServicio.estadoParticipacion("user"))
                 .thenReturn(new EstadoParticipacion("SIN INSCRIPCIÓN", "SIN PAGOS", Paso.CREAR_INSCRIPCION, null));
