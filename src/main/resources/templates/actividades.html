@@ -69,7 +69,10 @@
 
     <div class="row g-4" th:if="${!actividades.empty}">
       <div class="col-md-6" th:each="act : ${actividades}">
-        <article class="card activity-card card-hover h-100">
+        <article class="card activity-card card-hover h-100 js-actividad"
+                 th:attr="data-fecha=${act.fecha},
+                          data-horario=${act.horarioInicio + ' - ' + act.horarioFin},
+                          data-titulo=${act.titulo}">
           <div class="activity-card-accent" aria-hidden="true"></div>
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -114,15 +117,56 @@
             </div>
             <div class="activity-card-footer">
               <span class="activity-date" th:text="${act.fecha}">2026-10-26</span>
-              <form th:if="${puedeInscribir}" th:action="@{/actividades/inscribir/{id}(id=${act.codigo})}" method="post">
-                <button type="submit" class="btn btn-primary"
-                        th:disabled="${!act.hayCupoDisponible() or actividadesSeleccionadas.contains(act.codigo)}"
-                        th:text="${actividadesSeleccionadas.contains(act.codigo) ? 'Ya inscrito' : (act.hayCupoDisponible() ? 'Inscribirme' : 'Cupo agotado')}">Inscribirme</button>
-              </form>
+              <button th:if="${puedeInscribir}" type="button" class="btn btn-primary"
+                      data-bs-toggle="modal" th:attr="data-bs-target=|#modal-inscripcion-${act.codigo}|"
+                      th:disabled="${!act.hayCupoDisponible() or actividadesSeleccionadas.contains(act.codigo)}"
+                      th:text="${actividadesSeleccionadas.contains(act.codigo) ? 'Ya inscrito' : (act.hayCupoDisponible() ? 'Inscribirme' : 'Cupo agotado')}">Inscribirme</button>
               <span th:if="${!puedeInscribir and !act.hayCupoDisponible()}" class="text-muted">Cupo agotado</span>
             </div>
           </div>
         </article>
+
+        <div th:if="${puedeInscribir}" class="modal fade js-modal-inscripcion"
+             th:id="|modal-inscripcion-${act.codigo}|" tabindex="-1"
+             th:attr="aria-labelledby=|titulo-modal-${act.codigo}|,
+                      data-fecha=${act.fecha},
+                      data-horario=${act.horarioInicio + ' - ' + act.horarioFin},
+                      data-titulo=${act.titulo}">
+          <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" th:id="|titulo-modal-${act.codigo}|">Confirmar inscripción</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+              </div>
+              <div class="modal-body">
+                <p class="text-muted">Revisa el resumen de la actividad antes de confirmar tu inscripción.</p>
+                <dl class="row mb-3">
+                  <dt class="col-sm-4">Actividad</dt>
+                  <dd class="col-sm-8" th:text="${act.titulo}">Título</dd>
+                  <dt class="col-sm-4">Tipo</dt>
+                  <dd class="col-sm-8" th:text="${act instanceof T(com.congreso.modelo.Ponencia) ? 'PONENCIA' : 'TALLER'}">PONENCIA</dd>
+                  <dt class="col-sm-4">Fecha y horario</dt>
+                  <dd class="col-sm-8" th:text="${act.fecha + ' · ' + act.horarioInicio + ' - ' + act.horarioFin}">2026-10-26 · 09:00 - 10:30</dd>
+                  <dt class="col-sm-4">Sala</dt>
+                  <dd class="col-sm-8" th:text="${act.sala != null ? act.sala.nombre : '—'}">Sala A</dd>
+                  <dt class="col-sm-4">Responsable</dt>
+                  <dd class="col-sm-8" th:text="${act instanceof T(com.congreso.modelo.Ponencia) ? (act.ponente != null ? act.ponente.nombres + ' ' + act.ponente.apellidos : '—') : (act.instructor != null ? act.instructor.nombres + ' ' + act.instructor.apellidos : '—')}">Ponente</dd>
+                  <dt class="col-sm-4">Cupos</dt>
+                  <dd class="col-sm-8" th:text="${act.inscritos + ' de ' + act.cupo + ' ocupados'}">0 de 100 ocupados</dd>
+                </dl>
+                <h6 class="modal-section-title">Agenda de la semana</h6>
+                <div class="mini-calendario" data-calendario aria-label="Calendario de la semana de la actividad"></div>
+                <p class="mini-calendario-ayuda">El día de la actividad aparece resaltado.</p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form th:action="@{/actividades/inscribir/{id}(id=${act.codigo})}" method="post" class="d-inline">
+                  <button type="submit" class="btn btn-primary">Confirmar inscripción</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -142,5 +186,6 @@
 
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 <script th:src="@{/js/bootstrap.bundle.min.js(v='5.3.0')}" src="/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/actividades-modal.js(v='20261129')}" src="/js/actividades-modal.js"></script>
 </body>
 </html>

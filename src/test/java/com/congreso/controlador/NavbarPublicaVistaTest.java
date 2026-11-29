@@ -93,6 +93,18 @@ class NavbarPublicaVistaTest {
     }
 
     @Test
+    void contactoTienePreguntasFrecuentesYRedesSociales() throws Exception {
+        mvc.perform(get("/contacto"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Preguntas frecuentes")))
+                .andExpect(content().string(containsString("Redes sociales")))
+                .andExpect(content().string(containsString("¿El pago es real?")))
+                .andExpect(content().string(containsString("aria-label=\"Facebook del Congreso Smart City\"")))
+                .andExpect(content().string(containsString("rel=\"noopener noreferrer\"")))
+                .andExpect(content().string(not(containsString("onclick="))));
+    }
+
+    @Test
     void bootstrapSeSirveDesdeLaAplicacion() throws Exception {
         mvc.perform(get("/css/bootstrap.min.css"))
                 .andExpect(status().isOk())
