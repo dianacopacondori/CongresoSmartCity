@@ -51,7 +51,11 @@ class ActividadInscripcionVistaTest {
         mvc.perform(get("/actividades"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("action=\"/actividades/inscribir/30\"")))
-                .andExpect(content().string(containsString("name=\"_csrf\"")));
+                .andExpect(content().string(containsString("name=\"_csrf\"")))
+                .andExpect(content().string(containsString("Confirmar inscripción")))
+                .andExpect(content().string(containsString("data-calendario")))
+                .andExpect(content().string(containsString("/js/actividades-modal.js")))
+                .andExpect(content().string(not(containsString("onclick="))));
 
         inscripcion.getActividades().add(actividad);
         mvc.perform(get("/actividades"))
