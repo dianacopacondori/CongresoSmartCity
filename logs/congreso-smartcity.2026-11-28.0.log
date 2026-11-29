@@ -1,0 +1,229 @@
+2026-11-28 10:58:29.766 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-11-28 10:58:29.834 [main] INFO  c.c.c.ActividadFiltrosVistaTest - Starting ActividadFiltrosVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:29.837 [main] INFO  c.c.c.ActividadFiltrosVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:31.720 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:32.027 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@aa633e6, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@3cc74fc4, org.springframework.security.web.context.SecurityContextHolderFilter@3aeb267, org.springframework.security.web.header.HeaderWriterFilter@3e55d844, org.springframework.web.filter.CorsFilter@c697186, org.springframework.security.web.csrf.CsrfFilter@74a1d60e, org.springframework.security.web.authentication.logout.LogoutFilter@4040ccae, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@1805ca5c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1c972ae6, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@62a41279, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@185a7dd0, org.springframework.security.web.access.ExceptionTranslationFilter@36f05595, org.springframework.security.web.access.intercept.AuthorizationFilter@511d568f]
+2026-11-28 10:58:32.440 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:32.440 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:32.441 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-11-28 10:58:32.477 [main] INFO  c.c.c.ActividadFiltrosVistaTest - Started ActividadFiltrosVistaTest in 3.435 seconds (process running for 7.459)
+2026-11-28 10:58:32.543 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/actividades' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:33.190 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.ActividadInscripcionVistaTest]: ActividadInscripcionVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:33.201 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.ActividadInscripcionVistaTest
+2026-11-28 10:58:33.465 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:33.465 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:33.465 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:33.575 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:33.577 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:33.577 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:33.632 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:33.632 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:33.632 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:33.661 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:33.662 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:33.662 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:33.673 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.AdminActividadVistaTest]: AdminActividadVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:33.686 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.AdminActividadVistaTest
+2026-11-28 10:58:33.721 [main] INFO  c.c.c.AdminActividadVistaTest - Starting AdminActividadVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:33.722 [main] INFO  c.c.c.AdminActividadVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:33.973 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:34.016 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6023b54f, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@14d9ae22, org.springframework.security.web.context.SecurityContextHolderFilter@77737e3e, org.springframework.security.web.header.HeaderWriterFilter@35fd03d9, org.springframework.web.filter.CorsFilter@15e881c0, org.springframework.security.web.csrf.CsrfFilter@eb77241, org.springframework.security.web.authentication.logout.LogoutFilter@702e21c, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@7021bb55, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@42e32feb, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3652dd19, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@68ee7b3b, org.springframework.security.web.access.ExceptionTranslationFilter@197da701, org.springframework.security.web.access.intercept.AuthorizationFilter@7c5fbde4]
+2026-11-28 10:58:34.073 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:34.073 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:34.074 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:34.079 [main] INFO  c.c.c.AdminActividadVistaTest - Started AdminActividadVistaTest in 0.39 seconds (process running for 9.06)
+2026-11-28 10:58:34.086 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/admin/actividades' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:34.306 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.AsistenciaRegistroVistaTest]: AsistenciaRegistroVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:34.326 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.AsistenciaRegistroVistaTest
+2026-11-28 10:58:34.354 [main] INFO  c.c.c.AsistenciaRegistroVistaTest - Starting AsistenciaRegistroVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:34.354 [main] INFO  c.c.c.AsistenciaRegistroVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:34.611 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:34.659 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3c9cab4, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1be15455, org.springframework.security.web.context.SecurityContextHolderFilter@213d5189, org.springframework.security.web.header.HeaderWriterFilter@73e0c775, org.springframework.web.filter.CorsFilter@2ff4d61b, org.springframework.security.web.csrf.CsrfFilter@5680f009, org.springframework.security.web.authentication.logout.LogoutFilter@7d29fc6, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@10f64bc3, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@70eced1f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@39068df9, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@dfe2875, org.springframework.security.web.access.ExceptionTranslationFilter@3a4e6da6, org.springframework.security.web.access.intercept.AuthorizationFilter@1da53092]
+2026-11-28 10:58:34.733 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:34.733 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:34.734 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-11-28 10:58:34.743 [main] INFO  c.c.c.AsistenciaRegistroVistaTest - Started AsistenciaRegistroVistaTest in 0.415 seconds (process running for 9.724)
+2026-11-28 10:58:34.755 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/asistencias/registrar' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:34.871 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.AsistentePerfilVistaTest]: AsistentePerfilVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:34.879 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.AsistentePerfilVistaTest
+2026-11-28 10:58:34.929 [main] INFO  c.c.c.AsistentePerfilVistaTest - Starting AsistentePerfilVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:34.939 [main] INFO  c.c.c.AsistentePerfilVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:35.251 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:35.294 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@79beb8a0, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@b6a20ce, org.springframework.security.web.context.SecurityContextHolderFilter@6fc44cb6, org.springframework.security.web.header.HeaderWriterFilter@298990ab, org.springframework.web.filter.CorsFilter@79296ce0, org.springframework.security.web.csrf.CsrfFilter@7beb2bc2, org.springframework.security.web.authentication.logout.LogoutFilter@4e502162, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@362ad436, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4d53dfb7, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6655b4e6, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@19c28c97, org.springframework.security.web.access.ExceptionTranslationFilter@28d07fa4, org.springframework.security.web.access.intercept.AuthorizationFilter@561494af]
+2026-11-28 10:58:35.329 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:35.329 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:35.329 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:35.334 [main] INFO  c.c.c.AsistentePerfilVistaTest - Started AsistentePerfilVistaTest in 0.45 seconds (process running for 10.315)
+2026-11-28 10:58:35.341 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/asistentes/mi-perfil' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:35.579 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.BajaAdministrativaVistaTest]: BajaAdministrativaVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:35.595 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.BajaAdministrativaVistaTest
+2026-11-28 10:58:35.663 [main] INFO  c.c.c.BajaAdministrativaVistaTest - Starting BajaAdministrativaVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:35.664 [main] INFO  c.c.c.BajaAdministrativaVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:36.041 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:36.094 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4e2f6452, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4ff1e20b, org.springframework.security.web.context.SecurityContextHolderFilter@68a1906f, org.springframework.security.web.header.HeaderWriterFilter@3c8802cf, org.springframework.web.filter.CorsFilter@38c464df, org.springframework.security.web.csrf.CsrfFilter@4b7ecd37, org.springframework.security.web.authentication.logout.LogoutFilter@66a5f996, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@70f446c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@558bff39, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7e01d838, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@45957b8f, org.springframework.security.web.access.ExceptionTranslationFilter@28c06c3c, org.springframework.security.web.access.intercept.AuthorizationFilter@1c6d65f7]
+2026-11-28 10:58:36.145 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:36.145 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:36.146 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-11-28 10:58:36.151 [main] INFO  c.c.c.BajaAdministrativaVistaTest - Started BajaAdministrativaVistaTest in 0.55 seconds (process running for 11.132)
+2026-11-28 10:58:36.156 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/asistentes/admin/eliminar/7' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:36.171 [main] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2026-11-28 10:58:36.250 [main] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2026-11-28 10:58:36.453 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.FotocheckVistaTest]: FotocheckVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:36.466 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.FotocheckVistaTest
+2026-11-28 10:58:36.504 [main] INFO  c.c.controlador.FotocheckVistaTest - Starting FotocheckVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:36.505 [main] INFO  c.c.controlador.FotocheckVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:36.711 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:36.747 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@335d6f94, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7d4a6213, org.springframework.security.web.context.SecurityContextHolderFilter@f56c2a0, org.springframework.security.web.header.HeaderWriterFilter@6e530ccc, org.springframework.web.filter.CorsFilter@a3a54d6, org.springframework.security.web.csrf.CsrfFilter@87bf8b8, org.springframework.security.web.authentication.logout.LogoutFilter@dffa7ce, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@43ec61f0, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@58bf45ca, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@42c661d4, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2a794780, org.springframework.security.web.access.ExceptionTranslationFilter@35c5e4c5, org.springframework.security.web.access.intercept.AuthorizationFilter@5ef53e42]
+2026-11-28 10:58:36.778 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:36.778 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:36.779 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-11-28 10:58:36.785 [main] INFO  c.c.controlador.FotocheckVistaTest - Started FotocheckVistaTest in 0.315 seconds (process running for 11.766)
+2026-11-28 10:58:36.793 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/fotocheck/mi-fotocheck' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:36.921 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.InscripcionTitularidadVistaTest]: InscripcionTitularidadVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:36.926 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.InscripcionTitularidadVistaTest
+2026-11-28 10:58:36.965 [main] INFO  c.c.c.InscripcionTitularidadVistaTest - Starting InscripcionTitularidadVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:36.966 [main] INFO  c.c.c.InscripcionTitularidadVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:37.156 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:37.197 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@1c5fc, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@73bd7cca, org.springframework.security.web.context.SecurityContextHolderFilter@6fc31f6, org.springframework.security.web.header.HeaderWriterFilter@29307ea4, org.springframework.web.filter.CorsFilter@6642ea55, org.springframework.security.web.csrf.CsrfFilter@4cf7f5d8, org.springframework.security.web.authentication.logout.LogoutFilter@5b022899, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@4a8d6ad4, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@75d64dc4, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@16795459, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@47b8f783, org.springframework.security.web.access.ExceptionTranslationFilter@5a172b6c, org.springframework.security.web.access.intercept.AuthorizationFilter@40fab20a]
+2026-11-28 10:58:37.233 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:37.234 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:37.234 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:37.239 [main] INFO  c.c.c.InscripcionTitularidadVistaTest - Started InscripcionTitularidadVistaTest in 0.309 seconds (process running for 12.22)
+2026-11-28 10:58:37.245 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/inscripciones/agregar-actividad' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:37.287 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.NavbarPublicaVistaTest]: NavbarPublicaVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:37.294 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.NavbarPublicaVistaTest
+2026-11-28 10:58:37.321 [main] INFO  c.c.c.NavbarPublicaVistaTest - Starting NavbarPublicaVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:37.321 [main] INFO  c.c.c.NavbarPublicaVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:37.523 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:37.557 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5eb11bb7, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4c57acc5, org.springframework.security.web.context.SecurityContextHolderFilter@4e4892bf, org.springframework.security.web.header.HeaderWriterFilter@7bdc5700, org.springframework.web.filter.CorsFilter@1d57b043, org.springframework.security.web.csrf.CsrfFilter@25a65e20, org.springframework.security.web.authentication.logout.LogoutFilter@12b67070, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@7f25d1d3, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@59889208, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@11cf7dd, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4cad5173, org.springframework.security.web.access.ExceptionTranslationFilter@c5a82d6, org.springframework.security.web.access.intercept.AuthorizationFilter@697714d8]
+2026-11-28 10:58:37.597 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:37.597 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:37.598 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-11-28 10:58:37.601 [main] INFO  c.c.c.NavbarPublicaVistaTest - Started NavbarPublicaVistaTest in 0.304 seconds (process running for 12.582)
+2026-11-28 10:58:37.606 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/css/bootstrap.min.css' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:37.688 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.NavegacionAsistenteVistaTest]: NavegacionAsistenteVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:37.695 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.NavegacionAsistenteVistaTest
+2026-11-28 10:58:37.716 [main] INFO  c.c.c.NavegacionAsistenteVistaTest - Starting NavegacionAsistenteVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:37.716 [main] INFO  c.c.c.NavegacionAsistenteVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:37.896 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:37.925 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@d2eb3a0, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2869fe47, org.springframework.security.web.context.SecurityContextHolderFilter@63af8885, org.springframework.security.web.header.HeaderWriterFilter@30eb4739, org.springframework.web.filter.CorsFilter@520acc7a, org.springframework.security.web.csrf.CsrfFilter@151daca9, org.springframework.security.web.authentication.logout.LogoutFilter@4898cd22, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@3519f35, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1b2f18bd, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3dd4d6e6, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@5d2d4939, org.springframework.security.web.access.ExceptionTranslationFilter@65d870be, org.springframework.security.web.access.intercept.AuthorizationFilter@30694e0e]
+2026-11-28 10:58:37.954 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:37.954 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:37.955 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-11-28 10:58:37.958 [main] INFO  c.c.c.NavegacionAsistenteVistaTest - Started NavegacionAsistenteVistaTest in 0.26 seconds (process running for 12.94)
+2026-11-28 10:58:37.965 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/pagos/confirmacion' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:38.075 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.PagoSimuladoVistaTest]: PagoSimuladoVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:38.081 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.PagoSimuladoVistaTest
+2026-11-28 10:58:38.115 [main] INFO  c.c.c.PagoSimuladoVistaTest - Starting PagoSimuladoVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:38.115 [main] INFO  c.c.c.PagoSimuladoVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:38.258 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:38.288 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@25db0f54, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1a2b83b1, org.springframework.security.web.context.SecurityContextHolderFilter@255130e3, org.springframework.security.web.header.HeaderWriterFilter@2d2ec76, org.springframework.web.filter.CorsFilter@259ecefe, org.springframework.security.web.csrf.CsrfFilter@5a7ec872, org.springframework.security.web.authentication.logout.LogoutFilter@2cf3882d, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@15d94f22, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@9405163, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@15ad8968, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7a612530, org.springframework.security.web.access.ExceptionTranslationFilter@1771700b, org.springframework.security.web.access.intercept.AuthorizationFilter@5eac24de]
+2026-11-28 10:58:38.317 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:38.318 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:38.318 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:38.322 [main] INFO  c.c.c.PagoSimuladoVistaTest - Started PagoSimuladoVistaTest in 0.238 seconds (process running for 13.303)
+2026-11-28 10:58:38.326 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/pagos/nuevo' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:38.396 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.PlantillasPendientesVistaTest]: PlantillasPendientesVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:38.403 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.PlantillasPendientesVistaTest
+2026-11-28 10:58:38.433 [main] INFO  c.c.c.PlantillasPendientesVistaTest - Starting PlantillasPendientesVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:38.433 [main] INFO  c.c.c.PlantillasPendientesVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:38.643 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:38.678 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@21e7206a, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4f847b48, org.springframework.security.web.context.SecurityContextHolderFilter@73e0637a, org.springframework.security.web.header.HeaderWriterFilter@438e6a90, org.springframework.web.filter.CorsFilter@c9be844, org.springframework.security.web.csrf.CsrfFilter@4ba148fb, org.springframework.security.web.authentication.logout.LogoutFilter@19895e73, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@724e9296, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@32471b6d, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@596830cd, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@a471163, org.springframework.security.web.access.ExceptionTranslationFilter@28486181, org.springframework.security.web.access.intercept.AuthorizationFilter@be906aa]
+2026-11-28 10:58:38.706 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:38.706 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:38.706 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:38.710 [main] INFO  c.c.c.PlantillasPendientesVistaTest - Started PlantillasPendientesVistaTest in 0.303 seconds (process running for 13.691)
+2026-11-28 10:58:38.715 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/inscripciones/nueva' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:38.974 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.controlador.ReporteExportacionVistaTest]: ReporteExportacionVistaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:38.987 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.controlador.ReporteExportacionVistaTest
+2026-11-28 10:58:39.029 [main] INFO  c.c.c.ReporteExportacionVistaTest - Starting ReporteExportacionVistaTest using Java 24 with PID 2428 (started by cvdia in C:\Diana\GestorCongresoSmartCity)
+2026-11-28 10:58:39.029 [main] INFO  c.c.c.ReporteExportacionVistaTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-28 10:58:39.186 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-11-28 10:58:39.222 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3922d85c, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@23bd16f6, org.springframework.security.web.context.SecurityContextHolderFilter@69d92f73, org.springframework.security.web.header.HeaderWriterFilter@30f2e0e0, org.springframework.web.filter.CorsFilter@c6a6584, org.springframework.security.web.csrf.CsrfFilter@43c58698, org.springframework.security.web.authentication.logout.LogoutFilter@1ab691b7, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@1737d824, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6479596, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1de68599, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@25b56ad5, org.springframework.security.web.access.ExceptionTranslationFilter@712d42ed, org.springframework.security.web.access.intercept.AuthorizationFilter@904df8a]
+2026-11-28 10:58:39.254 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:39.254 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:39.254 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:39.258 [main] INFO  c.c.c.ReporteExportacionVistaTest - Started ReporteExportacionVistaTest in 0.267 seconds (process running for 14.24)
+2026-11-28 10:58:39.265 [main] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/reportes/admin/exportar-pdf' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-11-28 10:58:39.381 [main] ERROR c.c.controlador.ReporteServlet - Error al generar el reporte solicitado
+java.lang.IllegalStateException: jdbc:postgresql://localhost:5433/congreso password=postgres
+	at com.congreso.servicio.ReporteServicio.generarReporte(ReporteServicio.java:63)
+	at com.congreso.controlador.ReporteServlet.generarReporte(ReporteServlet.java:87)
+	at com.congreso.controlador.ReporteServletSeguridadTest.elMensajeDeErrorNoRevelaDetallesInternos(ReporteServletSeguridadTest.java:35)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-11-28 10:58:39.396 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:39.397 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:39.397 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:39.405 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-28 10:58:39.405 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-28 10:58:39.405 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-28 10:58:39.473 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.congreso.seguridad.CabecerasSeguridadTest]: CabecerasSeguridadTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28 10:58:39.503 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.congreso.CongresoSmartCityApplication for test class com.congreso.seguridad.CabecerasSeguridadTest

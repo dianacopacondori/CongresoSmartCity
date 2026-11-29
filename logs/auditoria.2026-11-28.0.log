@@ -1,0 +1,9 @@
+2026-11-28 10:58:41.217 | ANONIMO | accion=REGISTRAR entidad=ASISTENCIA id=null actor=admin@example.invalid detalle=mecanismo=MANUAL
+2026-11-28 10:58:41.245 | ANONIMO | accion=REGISTRAR entidad=ASISTENCIA id=null actor=admin@example.invalid detalle=mecanismo=CODIGO
+2026-11-28 10:58:41.252 | ANONIMO | accion=CORREGIR entidad=ASISTENCIA id=20 actor=admin@example.invalid detalle=justificacion=Se validó fotocheck manualmente
+2026-11-28 10:58:41.424 | ANONIMO | accion=CANCELAR entidad=INSCRIPCION id=14 actor=admin@example.invalid detalle=cupos-liberados=0; sin importes cubiertos
+2026-11-28 10:58:41.426 | ANONIMO | accion=CANCELAR entidad=INSCRIPCION id=11 actor=admin@example.invalid detalle=cupos-liberados=2; sin importes cubiertos
+2026-11-28 10:58:41.431 | ANONIMO | accion=ELIMINAR entidad=ASISTENTE id=7 actor=admin@example.invalid detalle=baja-logica; pagos e inscripciones conservados sin modificacion
+2026-11-28 10:58:41.518 | ANONIMO | accion=ANULAR entidad=FOTOCHECK id=5 actor=ana@example.invalid detalle=baja de credencial
+2026-11-28 10:58:41.519 | ANONIMO | accion=RENOVAR entidad=FOTOCHECK id=9 actor=ana@example.invalid detalle=mismo registro rehabilitado
+2026-11-28 10:58:41.520 | ANONIMO | accion=EMITIR entidad=FOTOCHECK id=null actor=ana@example.invalid detalle=primera emision
