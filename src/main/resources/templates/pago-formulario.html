@@ -15,10 +15,14 @@
     <form th:action="@{/pagos/nuevo}" method="post">
       <input type="hidden" name="codigoInscripcion" th:value="${inscripcion.codigo}">
       <label class="form-label" th:for="|modalidad-${inscripcion.codigo}|">Modalidad</label>
-      <select class="form-select mb-3" name="modalidad" th:id="|modalidad-${inscripcion.codigo}|" required>
-        <option value="COMPLETO">Completo (confirmación inmediata)</option>
-        <option th:if="${inscripcion.tipo == 'Estudiante'}" value="CUOTAS">Primera cuota S/ 25 (confirmación tras la segunda)</option>
+      <select class="form-select mb-2" name="modalidad" th:id="|modalidad-${inscripcion.codigo}|" required>
+        <option value="COMPLETO"
+                th:selected="${modalidadPreferida == null or modalidadPreferida.name() != 'CUOTAS' or inscripcion.tipo != 'Estudiante'}">Completo (confirmación inmediata)</option>
+        <option th:if="${inscripcion.tipo == 'Estudiante'}" value="CUOTAS"
+                th:selected="${modalidadPreferida != null and modalidadPreferida.name() == 'CUOTAS'}">Primera cuota S/ 25 (confirmación tras la segunda)</option>
       </select>
+      <small class="form-text text-muted mb-3" th:if="${modalidadPreferida != null and inscripcion.tipo == 'Estudiante'}"
+             th:text="|Modalidad sugerida según tu preferencia: ${modalidadPreferida}. Puedes cambiarla.|">Modalidad sugerida según tu preferencia.</small>
       <button class="btn btn-primary" type="submit">Simular pago</button>
     </form>
   </div>

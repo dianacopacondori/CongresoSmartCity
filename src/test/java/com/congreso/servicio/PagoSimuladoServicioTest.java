@@ -46,6 +46,13 @@ class PagoSimuladoServicioTest {
     }
 
     @Test
+    void modalidadPreferidaSeLeeDelPerfilDelAsistente() {
+        assertNull(servicio.modalidadPreferida(asistente.getCorreo()));
+        asistente.setModalidadPagoPreferida(ModalidadPago.CUOTAS);
+        assertEquals(ModalidadPago.CUOTAS, servicio.modalidadPreferida(asistente.getCorreo()));
+    }
+
+    @Test
     void estudiantePagaPrimeraCuotaSinConfirmacion() {
         Pago pago = servicio.simularPago(asistente.getCorreo(), 10L, ModalidadPago.CUOTAS);
         assertEquals(50, pago.getImporte());

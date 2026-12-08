@@ -4,6 +4,7 @@ import com.congreso.dao.ColaboradorDAO;
 import com.congreso.dao.UsuarioDAO;
 import com.congreso.modelo.Colaborador;
 import com.congreso.modelo.Ponencia;
+import com.congreso.modelo.Taller;
 import com.congreso.modelo.enums.EstadoUsuario;
 import com.congreso.modelo.enums.RolUsuario;
 import org.junit.jupiter.api.BeforeEach;
@@ -46,6 +47,26 @@ class ColaboradorServicioTest {
 
         assertEquals(EstadoUsuario.ELIMINADO, resultado.getEstado());
         assertEquals(1, resultado.getPonencias().size());
+        verify(colaboradorDAO, never()).delete(any(Colaborador.class));
+    }
+
+    @Test
+    void bajaConPonenciasYTalleresConservaTodasLasActividades() {
+        Colaborador colaborador = colaborador();
+        Ponencia ponencia = new Ponencia();
+        ponencia.setPonente(colaborador);
+        Taller taller = new Taller();
+        taller.setInstructor(colaborador);
+        colaborador.setPonencias(List.of(ponencia));
+        colaborador.setTalleres(List.of(taller));
+        when(colaboradorDAO.findById(5L)).thenReturn(Optional.of(colaborador));
+        when(colaboradorDAO.saveAndFlush(colaborador)).thenReturn(colaborador);
+
+        Colaborador resultado = servicio.darDeBaja(5L, "admin@example.invalid");
+
+        assertEquals(EstadoUsuario.ELIMINADO, resultado.getEstado());
+        assertEquals(1, resultado.getPonencias().size());
+        assertEquals(1, resultado.getTalleres().size());
         verify(colaboradorDAO, never()).delete(any(Colaborador.class));
     }
 

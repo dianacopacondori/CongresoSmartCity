@@ -19,6 +19,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -57,6 +58,42 @@ class PagoSimuladoVistaTest {
                 .andExpect(content().string(containsString("S/ 50")));
         mvc.perform(get("/pagos/mis-pagos")).andExpect(status().isOk());
         verify(pagoServicio).pagosPropios("ana@example.invalid");
+    }
+
+    @Test
+    @WithMockUser(username = "ana@example.invalid", roles = "ASISTENTE")
+    void vistaPreseleccionaCuotasCuandoEsLaPreferenciaDelRegistro() throws Exception {
+        prepararVista("Estudiante");
+        when(pagoServicio.modalidadPreferida("ana@example.invalid")).thenReturn(ModalidadPago.CUOTAS);
+
+        mvc.perform(get("/pagos/nuevo"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("value=\"CUOTAS\" selected=\"selected\"")))
+                .andExpect(content().string(containsString("Modalidad sugerida según tu preferencia")));
+    }
+
+    @Test
+    @WithMockUser(username = "ana@example.invalid", roles = "ASISTENTE")
+    void vistaNoOfreceCuotasAExternoAunqueSuPreferenciaSeaCuotas() throws Exception {
+        prepararVista("Externo");
+        when(pagoServicio.modalidadPreferida("ana@example.invalid")).thenReturn(ModalidadPago.CUOTAS);
+
+        mvc.perform(get("/pagos/nuevo"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("value=\"COMPLETO\" selected=\"selected\"")))
+                .andExpect(content().string(not(containsString("value=\"CUOTAS\""))));
+    }
+
+    private void prepararVista(String tipoInscripcion) {
+        Asistente asistente = new Asistente();
+        asistente.setCorreo("ana@example.invalid");
+        Inscripcion inscripcion = new Inscripcion(asistente, tipoInscripcion);
+        inscripcion.setCodigo(7L);
+        when(pagoServicio.inscripcionesPendientesPropias("ana@example.invalid"))
+                .thenReturn(List.of(inscripcion));
+        when(pagoServicio.estadoParticipacion("ana@example.invalid"))
+                .thenReturn(new EstadoParticipacion("PENDIENTE", "SIN PAGOS",
+                        EstadoParticipacion.Paso.SIMULAR_PAGO, 7L));
     }
 
     @Test

@@ -33,21 +33,34 @@
             <h2 class="mt-2 mb-1">Registro de participante</h2>
             <p class="text-muted mb-4">Completa tus datos para unirte al congreso.</p>
 
-            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+            <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
 
-            <form th:action="@{/usuarios/registro}" action="/usuarios/registro" th:object="${usuario}" method="post">
+            <form id="formularioRegistro" th:action="@{/usuarios/registro}" action="/usuarios/registro"
+                  th:object="${usuario}" method="post" novalidate>
+              <div data-resumen-errores class="alert alert-danger" role="alert" aria-live="polite"
+                   th:classappend="${#fields.hasErrors('*')} ? '' : 'd-none'">
+                <p class="fw-semibold mb-2">No se pudo crear tu cuenta. Revisa estos datos:</p>
+                <ul class="mb-0 ps-3">
+                  <li th:each="mensaje : ${#fields.errors('*')}" th:text="${mensaje}"></li>
+                </ul>
+              </div>
+
               <div class="row">
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Nombres *</label>
-                  <input type="text" class="form-control" th:field="*{nombres}" minlength="3" maxlength="100" required>
+                  <input type="text" class="form-control" th:field="*{nombres}"
+                         th:classappend="${#fields.hasErrors('nombres')} ? 'is-invalid' : ''"
+                         minlength="3" maxlength="100" required>
                   <small class="form-text text-muted">Mínimo 3 caracteres.</small>
-                  <div class="text-danger small" th:if="${#fields.hasErrors('nombres')}" th:errors="*{nombres}"></div>
+                  <div class="invalid-feedback d-block" data-error-para="nombres"><span th:if="${#fields.hasErrors('nombres')}" th:errors="*{nombres}"></span></div>
                 </div>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Apellidos *</label>
-                  <input type="text" class="form-control" th:field="*{apellidos}" minlength="3" maxlength="100" required>
+                  <input type="text" class="form-control" th:field="*{apellidos}"
+                         th:classappend="${#fields.hasErrors('apellidos')} ? 'is-invalid' : ''"
+                         minlength="3" maxlength="100" required>
                   <small class="form-text text-muted">Mínimo 3 caracteres.</small>
-                  <div class="text-danger small" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></div>
+                  <div class="invalid-feedback d-block" data-error-para="apellidos"><span th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></span></div>
                 </div>
               </div>
 
@@ -55,57 +68,90 @@
                 <div class="col-md-6 mb-3">
                   <label class="form-label">DNI *</label>
                   <input type="text" class="form-control" th:field="*{identificacion}"
+                         th:classappend="${#fields.hasErrors('identificacion')} ? 'is-invalid' : ''"
                          pattern="[0-9]{8}" maxlength="8" inputmode="numeric"
                          title="El DNI debe tener exactamente 8 dígitos" required>
                   <small class="form-text text-muted">Exactamente 8 dígitos, sin puntos ni guiones.</small>
-                  <div class="text-danger small" th:if="${#fields.hasErrors('identificacion')}" th:errors="*{identificacion}"></div>
+                  <div class="invalid-feedback d-block" data-error-para="identificacion"><span th:if="${#fields.hasErrors('identificacion')}" th:errors="*{identificacion}"></span></div>
                 </div>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Edad *</label>
-                  <input type="number" class="form-control" th:field="*{edad}" min="16" max="100" required>
-                  <small class="form-text text-muted">Edad mínima: 16 años.</small>
-                  <div class="text-danger small" th:if="${#fields.hasErrors('edad')}" th:errors="*{edad}"></div>
+                  <input type="number" class="form-control" th:field="*{edad}"
+                         th:classappend="${#fields.hasErrors('edad')} ? 'is-invalid' : ''"
+                         min="16" max="100" required>
+                  <small class="form-text text-muted">Mínimo 16 años.</small>
+                  <div class="invalid-feedback d-block" data-error-para="edad"><span th:if="${#fields.hasErrors('edad')}" th:errors="*{edad}"></span></div>
                 </div>
               </div>
 
               <div class="mb-3">
                 <label class="form-label">Correo electrónico *</label>
-                <input type="email" class="form-control" th:field="*{correo}" required>
-                <div class="text-danger small" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
+                <input type="email" class="form-control" th:field="*{correo}"
+                       th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid' : ''"
+                       maxlength="100" required>
+                <small class="form-text text-muted">Debe ser un correo válido y no estar registrado.</small>
+                <div class="invalid-feedback d-block" data-error-para="correo"><span th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></span></div>
               </div>
 
               <div class="row">
                 <div class="col-md-6 mb-3">
+                  <label class="form-label">País del teléfono</label>
+                  <select class="form-select mb-2" th:field="*{paisTelefono}"
+                          th:classappend="${#fields.hasErrors('paisTelefono')} ? 'is-invalid' : ''">
+                    <option value="">Selecciona el país</option>
+                    <option th:each="p : ${paisesTelefono}" th:value="${p.codigo}" th:text="${p.etiqueta}"
+                            th:attr="data-indicativo=${p.indicativo},data-min=${p.minDigitos},data-max=${p.maxDigitos},data-nombre=${p.nombre}">Perú (+51)</option>
+                  </select>
+                  <div class="invalid-feedback d-block" data-error-para="paisTelefono"><span th:if="${#fields.hasErrors('paisTelefono')}" th:errors="*{paisTelefono}"></span></div>
+
                   <label class="form-label">Teléfono</label>
-                  <input type="tel" class="form-control" th:field="*{telefono}">
+                  <input type="tel" class="form-control" th:field="*{telefono}"
+                         th:classappend="${#fields.hasErrors('telefono')} ? 'is-invalid' : ''"
+                         inputmode="tel" maxlength="20" placeholder="Ej. 987 654 321">
+                  <small id="ayudaTelefono" class="form-text text-muted">Elige el país para ver cuántos dígitos se esperan.</small>
+                  <div class="invalid-feedback d-block" data-error-para="telefono"><span th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></span></div>
                 </div>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Contraseña *</label>
-                  <input type="password" class="form-control" name="contrasena"
+                  <input id="contrasena" type="password" class="form-control" name="contrasena"
+                         th:classappend="${#fields.hasErrors('contrasena')} ? 'is-invalid' : ''"
                          minlength="8" autocomplete="new-password" required>
-                  <div class="text-danger small" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></div>
+                  <small class="form-text text-muted">Mínimo 8 caracteres y máximo 72 bytes.</small>
+                  <div class="invalid-feedback d-block" data-error-para="contrasena"><span th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></span></div>
                 </div>
               </div>
 
               <div class="row">
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Procedencia</label>
-                  <input type="text" class="form-control" th:field="*{procedencia}">
+                  <input type="text" class="form-control" th:field="*{procedencia}"
+                         th:classappend="${#fields.hasErrors('procedencia')} ? 'is-invalid' : ''"
+                         maxlength="100">
+                  <div class="invalid-feedback d-block" data-error-para="procedencia"><span th:if="${#fields.hasErrors('procedencia')}" th:errors="*{procedencia}"></span></div>
                 </div>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Ocupación</label>
-                  <input type="text" class="form-control" th:field="*{ocupacion}">
+                  <input type="text" class="form-control" th:field="*{ocupacion}"
+                         th:classappend="${#fields.hasErrors('ocupacion')} ? 'is-invalid' : ''"
+                         maxlength="100">
+                  <div class="invalid-feedback d-block" data-error-para="ocupacion"><span th:if="${#fields.hasErrors('ocupacion')}" th:errors="*{ocupacion}"></span></div>
                 </div>
               </div>
 
               <div class="row">
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Universidad</label>
-                  <input type="text" class="form-control" th:field="*{universidad}">
+                  <input type="text" class="form-control" th:field="*{universidad}"
+                         th:classappend="${#fields.hasErrors('universidad')} ? 'is-invalid' : ''"
+                         maxlength="100">
+                  <div class="invalid-feedback d-block" data-error-para="universidad"><span th:if="${#fields.hasErrors('universidad')}" th:errors="*{universidad}"></span></div>
                 </div>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Empresa</label>
-                  <input type="text" class="form-control" th:field="*{empresa}">
+                  <input type="text" class="form-control" th:field="*{empresa}"
+                         th:classappend="${#fields.hasErrors('empresa')} ? 'is-invalid' : ''"
+                         maxlength="100">
+                  <div class="invalid-feedback d-block" data-error-para="empresa"><span th:if="${#fields.hasErrors('empresa')}" th:errors="*{empresa}"></span></div>
                 </div>
               </div>
 
@@ -133,5 +179,7 @@
 
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 <script th:src="@{/js/bootstrap.bundle.min.js(v='5.3.0')}" src="/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/telefono-pais.js(v='20261208')}" src="/js/telefono-pais.js"></script>
+<script th:src="@{/js/registro-validacion.js(v='20261208b')}" src="/js/registro-validacion.js"></script>
 </body>
 </html>

@@ -33,6 +33,7 @@ public class PagoServlet {
     @GetMapping("/nuevo")
     public String mostrarFormularioPago(Principal principal, Model model) {
         model.addAttribute("inscripciones", pagoServicio.inscripcionesPendientesPropias(principal.getName()));
+        model.addAttribute("modalidadPreferida", pagoServicio.modalidadPreferida(principal.getName()));
         model.addAttribute("pasoSiguiente", pagoServicio.estadoParticipacion(principal.getName()).paso().name());
         return "pago-formulario";
     }

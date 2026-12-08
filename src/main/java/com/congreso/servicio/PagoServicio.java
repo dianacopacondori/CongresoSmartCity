@@ -103,6 +103,12 @@ public class PagoServicio {
         return pagoDAO.findByAsistente(asistentePropio(correoAutenticado));
     }
 
+    /** Modalidad elegida por el asistente al registrarse, para sugerirla al pagar. */
+    @Transactional(readOnly = true)
+    public ModalidadPago modalidadPreferida(String correoAutenticado) {
+        return asistentePropio(correoAutenticado).getModalidadPagoPreferida();
+    }
+
     @Transactional(readOnly = true)
     public EstadoParticipacion estadoParticipacion(String correoAutenticado) {
         Asistente asistente = asistentePropio(correoAutenticado);

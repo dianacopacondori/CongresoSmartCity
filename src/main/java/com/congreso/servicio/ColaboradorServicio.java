@@ -5,6 +5,7 @@ import com.congreso.dao.UsuarioDAO;
 import com.congreso.modelo.Colaborador;
 import com.congreso.modelo.enums.EstadoUsuario;
 import com.congreso.modelo.enums.RolUsuario;
+import com.congreso.seguridad.RegistroAuditoria;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -89,10 +90,21 @@ public class ColaboradorServicio {
         return colaboradorDAO.saveAndFlush(existente);
     }
 
+    /**
+     * Baja lógica: conserva la fila y sus ponencias/talleres para mantener la
+     * trazabilidad de las actividades del congreso.
+     */
     public Colaborador darDeBaja(Long codigo) {
+        return darDeBaja(codigo, null);
+    }
+
+    public Colaborador darDeBaja(Long codigo, String actor) {
         Colaborador colaborador = buscarPorId(codigo);
         colaborador.setEstado(EstadoUsuario.ELIMINADO);
-        return colaboradorDAO.saveAndFlush(colaborador);
+        Colaborador guardado = colaboradorDAO.saveAndFlush(colaborador);
+        RegistroAuditoria.registrar("ELIMINAR", "COLABORADOR", codigo, actor,
+                "baja-logica; ponencias y talleres conservados");
+        return guardado;
     }
 
     public List<Colaborador> listarPonentes() {

@@ -13,6 +13,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.security.Principal;
 import java.util.List;
@@ -26,6 +28,8 @@ import java.util.List;
 @Controller
 @RequestMapping("/asistentes")
 public class AsistenteServlet {
+
+    private static final Logger LOG = LoggerFactory.getLogger(AsistenteServlet.class);
 
     private final AsistenteServicio asistenteServicio;
 
@@ -99,8 +103,12 @@ public class AsistenteServlet {
         try {
             asistenteServicio.suspenderAsistente(id, principal == null ? null : principal.getName());
             redirectAttributes.addFlashAttribute("mensaje", "Asistente suspendido (baja lógica)");
-        } catch (Exception e) {
+        } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
+        } catch (DataIntegrityViolationException e) {
+            LOG.warn("No se pudo suspender al asistente {}", id, e);
+            redirectAttributes.addFlashAttribute("error",
+                    "No se pudo suspender al asistente. Inténtalo nuevamente.");
         }
         return "redirect:/asistentes/admin/listar";
     }
@@ -114,8 +122,12 @@ public class AsistenteServlet {
         try {
             asistenteServicio.eliminarAsistente(id, principal == null ? null : principal.getName());
             redirectAttributes.addFlashAttribute("mensaje", "Asistente dado de baja (baja lógica)");
-        } catch (Exception e) {
+        } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
+        } catch (DataIntegrityViolationException e) {
+            LOG.warn("No se pudo dar de baja al asistente {}", id, e);
+            redirectAttributes.addFlashAttribute("error",
+                    "No se pudo dar de baja al asistente. Inténtalo nuevamente.");
         }
         return "redirect:/asistentes/admin/listar";
     }

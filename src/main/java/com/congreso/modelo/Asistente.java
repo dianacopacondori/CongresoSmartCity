@@ -36,6 +36,10 @@ public class Asistente extends Usuario {
     @Column(name = "modalidad_pago_preferida")
     private ModalidadPago modalidadPagoPreferida;
 
+    /** País del teléfono (ISO-2) usado sólo por el formulario de registro; no se persiste. */
+    @Transient
+    private String paisTelefono;
+
     @OneToMany(mappedBy = "asistente", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Inscripcion> inscripciones = new ArrayList<>();
 
@@ -112,6 +116,14 @@ public class Asistente extends Usuario {
 
     public void setModalidadPagoPreferida(ModalidadPago modalidadPagoPreferida) {
         this.modalidadPagoPreferida = modalidadPagoPreferida;
+    }
+
+    public String getPaisTelefono() {
+        return paisTelefono;
+    }
+
+    public void setPaisTelefono(String paisTelefono) {
+        this.paisTelefono = paisTelefono;
     }
 
     public List<Inscripcion> getInscripciones() {
