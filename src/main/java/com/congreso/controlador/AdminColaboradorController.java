@@ -21,13 +21,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.nio.charset.StandardCharsets;
+import java.security.Principal;
 import java.util.List;
 
 @Controller
 @RequestMapping("/admin/colaboradores")
 public class AdminColaboradorController {
+
+    private static final Logger LOG = LoggerFactory.getLogger(AdminColaboradorController.class);
 
     private static final List<RolUsuario> TIPOS = List.of(
             RolUsuario.COLABORADOR, RolUsuario.INSTRUCTOR, RolUsuario.PONENTE);
@@ -145,12 +150,16 @@ public class AdminColaboradorController {
     }
 
     @PostMapping("/eliminar/{id}")
-    public String eliminar(@PathVariable Long id, RedirectAttributes redirect) {
+    public String eliminar(@PathVariable Long id, Principal principal, RedirectAttributes redirect) {
         try {
-            colaboradorServicio.darDeBaja(id);
+            colaboradorServicio.darDeBaja(id, principal == null ? null : principal.getName());
             redirect.addFlashAttribute("mensaje", "Colaborador dado de baja; sus asignaciones se conservaron");
-        } catch (IllegalArgumentException ex) {
+        } catch (IllegalArgumentException | IllegalStateException ex) {
             redirect.addFlashAttribute("error", ex.getMessage());
+        } catch (DataIntegrityViolationException ex) {
+            LOG.warn("No se pudo dar de baja al colaborador {}", id, ex);
+            redirect.addFlashAttribute("error",
+                    "No se pudo dar de baja al colaborador. Inténtalo nuevamente.");
         }
         return "redirect:/admin/colaboradores";
     }

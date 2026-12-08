@@ -311,14 +311,24 @@ body.public-page { padding-top: var(--nav-height); }
 .alert-danger { background: var(--danger-tint); border-color: #eccfcf; color: #7a3030; }
 .alert-success { background: var(--success-tint); border-color: var(--accent-line); color: var(--accent-deep); }
 
+/* Los contenedores de error del registro se ocultan mientras están vacíos. */
+.invalid-feedback:empty { display: none; }
+
 /* ============ Tablas ============ */
 .table-responsive {
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: #fff;
   box-shadow: var(--shadow-1);
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
+/* En el admin las tablas mantienen un ancho mínimo y se desplazan en el
+   contenedor en pantallas estrechas, en lugar de comprimirse o recortarse. */
+.dashboard-admin-page .table-responsive > .table { min-width: 720px; }
+.dashboard-admin-page .table-responsive thead th { white-space: nowrap; }
+.dashboard-admin-page .table-responsive .table-actions,
+.dashboard-admin-page .table-responsive td.d-flex { white-space: nowrap; }
 .table { margin-bottom: 0; vertical-align: middle; color: var(--ink); }
 .table > :not(caption) > * > * {
   padding: .85rem 1rem;

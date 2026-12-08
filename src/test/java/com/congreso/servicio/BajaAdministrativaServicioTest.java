@@ -5,7 +5,9 @@ import com.congreso.dao.AsistenteDAO;
 import com.congreso.dao.InscripcionDAO;
 import com.congreso.dao.PagoDAO;
 import com.congreso.modelo.Actividad;
+import com.congreso.modelo.Asistencia;
 import com.congreso.modelo.Asistente;
+import com.congreso.modelo.Fotocheck;
 import com.congreso.modelo.Inscripcion;
 import com.congreso.modelo.Pago;
 import com.congreso.modelo.Ponencia;
@@ -56,6 +58,31 @@ class BajaAdministrativaServicioTest {
         assertEquals(EstadoUsuario.ELIMINADO, asistente.getEstado());
         verify(asistenteDAO).save(asistente);
         verify(asistenteDAO, never()).deleteById(7L);
+    }
+
+    @Test
+    void bajaConInscripcionAsistenciaPagoYFotocheckNoBorraNingunaRelacion() {
+        Asistente asistente = new Asistente();
+        asistente.setEstado(EstadoUsuario.ACTIVO);
+        Inscripcion inscripcion = new Inscripcion(asistente, "Estudiante");
+        Asistencia asistencia = new Asistencia();
+        Fotocheck fotocheck = new Fotocheck(asistente);
+        Pago pago = new Pago(asistente, 50, com.congreso.modelo.enums.ModalidadPago.COMPLETO, 1);
+        pago.setInscripcion(inscripcion);
+        asistente.setInscripciones(List.of(inscripcion));
+        asistente.setAsistencias(List.of(asistencia));
+        asistente.setFotocheck(fotocheck);
+        when(asistenteDAO.findById(9L)).thenReturn(Optional.of(asistente));
+
+        asistenteServicio.eliminarAsistente(9L, "admin@example.invalid");
+
+        assertEquals(EstadoUsuario.ELIMINADO, asistente.getEstado());
+        assertEquals(1, asistente.getInscripciones().size());
+        assertEquals(1, asistente.getAsistencias().size());
+        assertEquals(fotocheck, asistente.getFotocheck());
+        assertEquals(inscripcion, pago.getInscripcion());
+        verify(asistenteDAO).save(asistente);
+        verify(asistenteDAO, never()).deleteById(9L);
     }
 
     @Test

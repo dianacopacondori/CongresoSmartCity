@@ -52,12 +52,12 @@ public class UsuarioServicio {
 
         // Validar que el correo no exista
         if (usuarioDAO.existsByCorreo(usuario.getCorreo())) {
-            throw new IllegalArgumentException("El correo electrónico ya está registrado");
+            throw new DatoRegistroInvalidoException("correo", "El correo electrónico ya está registrado");
         }
 
         // Validar que la identificación no exista
         if (usuarioDAO.existsByIdentificacion(usuario.getIdentificacion())) {
-            throw new IllegalArgumentException("La identificación ya está registrada");
+            throw new DatoRegistroInvalidoException("identificacion", "La identificación ya está registrada");
         }
 
         // Encriptar la contraseña
@@ -72,18 +72,15 @@ public class UsuarioServicio {
 
     private void validarDatosRegistro(Usuario usuario) {
         Preconditions.checkArgument(usuario != null, "Los datos del usuario son obligatorios");
-        Preconditions.checkArgument(
-                !Strings.isNullOrEmpty(usuario.getNombres()) && !usuario.getNombres().trim().isEmpty(),
-                "El nombre no puede ser nulo ni estar vacío"
-        );
-        Preconditions.checkArgument(
-                !Strings.isNullOrEmpty(usuario.getCorreo()),
-                "El correo electrónico no puede ser nulo ni estar vacío"
-        );
-        Preconditions.checkArgument(
-                PATRON_CORREO.matcher(usuario.getCorreo()).matches(),
-                "El correo electrónico debe tener un formato válido"
-        );
+        if (Strings.isNullOrEmpty(usuario.getNombres()) || usuario.getNombres().trim().isEmpty()) {
+            throw new DatoRegistroInvalidoException("nombres", "El nombre no puede ser nulo ni estar vacío");
+        }
+        if (Strings.isNullOrEmpty(usuario.getCorreo())) {
+            throw new DatoRegistroInvalidoException("correo", "El correo electrónico no puede ser nulo ni estar vacío");
+        }
+        if (!PATRON_CORREO.matcher(usuario.getCorreo()).matches()) {
+            throw new DatoRegistroInvalidoException("correo", "El correo electrónico debe tener un formato válido");
+        }
     }
 
     /**

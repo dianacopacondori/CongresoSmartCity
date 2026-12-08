@@ -80,6 +80,7 @@ class UsuarioServicioTest {
         );
 
         assertEquals("El nombre no puede ser nulo ni estar vacío", exception.getMessage());
+        assertEquals("nombres", ((DatoRegistroInvalidoException) exception).getCampo());
         verifyNoInteractions(usuarioDAO);
     }
 
@@ -93,6 +94,7 @@ class UsuarioServicioTest {
         );
 
         assertEquals("El nombre no puede ser nulo ni estar vacío", exception.getMessage());
+        assertEquals("nombres", ((DatoRegistroInvalidoException) exception).getCampo());
         verifyNoInteractions(usuarioDAO);
     }
 
@@ -106,6 +108,7 @@ class UsuarioServicioTest {
         );
 
         assertEquals("El correo electrónico debe tener un formato válido", exception.getMessage());
+        assertEquals("correo", ((DatoRegistroInvalidoException) exception).getCampo());
         verifyNoInteractions(usuarioDAO);
     }
 
@@ -121,6 +124,7 @@ class UsuarioServicioTest {
         );
 
         assertEquals("El correo electrónico ya está registrado", exception.getMessage());
+        assertEquals("correo", ((DatoRegistroInvalidoException) exception).getCampo());
         verify(usuarioDAO, never()).save(any(Asistente.class));
     }
 
@@ -137,6 +141,7 @@ class UsuarioServicioTest {
         );
 
         assertEquals("La identificación ya está registrada", exception.getMessage());
+        assertEquals("identificacion", ((DatoRegistroInvalidoException) exception).getCampo());
         verify(usuarioDAO, never()).save(any(Asistente.class));
     }
 
