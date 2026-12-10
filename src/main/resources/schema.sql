@@ -24,3 +24,6 @@ ALTER TABLE asistencias ADD COLUMN IF NOT EXISTS registrado_por BIGINT REFERENCE
 ALTER TABLE asistencias ADD COLUMN IF NOT EXISTS justificacion_correccion VARCHAR(500);
 ALTER TABLE asistencias ADD COLUMN IF NOT EXISTS corregido_por BIGINT REFERENCES usuarios(codigo);
 ALTER TABLE asistencias ADD COLUMN IF NOT EXISTS fecha_correccion TIMESTAMP;
+
+-- A11: código público opaco del fotocheck (la PK numérica no cambia).
+ALTER TABLE fotochecks ADD COLUMN IF NOT EXISTS codigo_publico VARCHAR(16);

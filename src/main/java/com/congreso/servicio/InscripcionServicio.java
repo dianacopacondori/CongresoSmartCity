@@ -103,6 +103,10 @@ public class InscripcionServicio {
             throw new IllegalStateException("La actividad no está activa");
         }
 
+        if (actividad.esPasada()) {
+            throw new IllegalStateException("No puedes inscribirte en una actividad que ya se realizó");
+        }
+
         if (!actividad.hayCupoDisponible()) {
             throw new IllegalStateException("No hay cupo disponible para esta actividad");
         }

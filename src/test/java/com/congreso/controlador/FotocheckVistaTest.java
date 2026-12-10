@@ -1,5 +1,9 @@
 package com.congreso.controlador;
 
+import com.google.zxing.BinaryBitmap;
+import com.google.zxing.MultiFormatReader;
+import com.google.zxing.client.j2se.BufferedImageLuminanceSource;
+import com.google.zxing.common.HybridBinarizer;
 import com.congreso.dao.UsuarioDAO;
 import com.congreso.modelo.Asistente;
 import com.congreso.modelo.Fotocheck;
@@ -17,11 +21,20 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.util.Arrays;
 import java.util.Optional;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -53,6 +66,7 @@ class FotocheckVistaTest {
     private Fotocheck fotocheck(Asistente asistente) {
         Fotocheck fotocheck = new Fotocheck(asistente);
         fotocheck.setCodigo(12L);
+        fotocheck.setCodigoPublico("K7QZ2M9XR4TP8B6A");
         return fotocheck;
     }
 
@@ -67,7 +81,7 @@ class FotocheckVistaTest {
 
         mvc.perform(get("/fotocheck/mi-fotocheck"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Código 12")))
+                .andExpect(content().string(containsString("Código K7QZ2M9XR4TP8B6A")))
                 .andExpect(content().string(containsString("Descargar PDF")));
         verify(fotocheckServicio).generarFotocheck(asistente);
     }
@@ -97,8 +111,48 @@ class FotocheckVistaTest {
         mvc.perform(get("/fotocheck/descargar"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_PDF))
-                .andExpect(header().string("Content-Disposition", containsString("fotocheck_12.pdf")))
-                .andExpect(content().string(containsString("%PDF-1.4")));
+                .andExpect(header().string("Content-Disposition", containsString("fotocheck_K7QZ2M9XR4TP8B6A.pdf")))
+                .andExpect(content().string(containsString("%PDF-1.4")))
+                .andExpect(content().string(containsString("/Subtype /Image")))
+                .andExpect(content().string(containsString("/Im0 Do")))
+                .andExpect(content().string(containsString("Codigo: K7QZ2M9XR4TP8B6A")));
+    }
+
+    @Test
+    @WithMockUser(username = "ana@example.invalid", roles = "ASISTENTE")
+    void qrDevuelvePngSinCacheParaElAsistente() throws Exception {
+        Asistente asistente = asistente();
+        when(usuarioDAO.findByCorreo(asistente.getCorreo())).thenReturn(Optional.of(asistente));
+        when(inscripcionServicio.inscripcionDisponible(asistente.getCorreo()))
+                .thenReturn(Optional.of(new Inscripcion(asistente, "Estudiante")));
+        when(fotocheckServicio.generarFotocheck(asistente)).thenReturn(fotocheck(asistente));
+
+        MvcResult resultado = mvc.perform(get("/fotocheck/qr"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.IMAGE_PNG))
+                .andExpect(header().string("Cache-Control", containsString("no-store")))
+                .andReturn();
+        byte[] png = resultado.getResponse().getContentAsByteArray();
+        assertArrayEquals(new byte[]{(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10}, Arrays.copyOf(png, 8));
+        assertTrue(png.length > 100);
+        BufferedImage imagen = ImageIO.read(new ByteArrayInputStream(png));
+        assertEquals("K7QZ2M9XR4TP8B6A", new MultiFormatReader().decode(
+                new BinaryBitmap(new HybridBinarizer(new BufferedImageLuminanceSource(imagen)))).getText());
+    }
+
+    @Test
+    @WithMockUser(username = "ana@example.invalid", roles = "ASISTENTE")
+    void miFotocheckMuestraLaImagenDelQr() throws Exception {
+        Asistente asistente = asistente();
+        when(usuarioDAO.findByCorreo(asistente.getCorreo())).thenReturn(Optional.of(asistente));
+        when(inscripcionServicio.inscripcionDisponible(asistente.getCorreo()))
+                .thenReturn(Optional.of(new Inscripcion(asistente, "Estudiante")));
+        when(fotocheckServicio.generarFotocheck(asistente)).thenReturn(fotocheck(asistente));
+
+        mvc.perform(get("/fotocheck/mi-fotocheck"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("src=\"/fotocheck/qr\"")))
+                .andExpect(content().string(containsString("Presente este QR en el control de asistencia")));
     }
 
     @Test
@@ -106,10 +160,10 @@ class FotocheckVistaTest {
     void adminPuedeVerificarUnCodigoEmitido() throws Exception {
         Asistente asistente = asistente();
         Fotocheck fotocheck = fotocheck(asistente);
-        when(fotocheckServicio.buscarPorCodigo(12L)).thenReturn(Optional.of(fotocheck));
-        when(fotocheckServicio.validarFotocheck(12L)).thenReturn(true);
+        when(fotocheckServicio.buscarPorCodigo("K7QZ2M9XR4TP8B6A")).thenReturn(Optional.of(fotocheck));
+        when(fotocheckServicio.validarFotocheck("K7QZ2M9XR4TP8B6A")).thenReturn(true);
 
-        mvc.perform(post("/fotocheck/admin/verificar").with(csrf()).param("codigo", "12"))
+        mvc.perform(post("/fotocheck/admin/verificar").with(csrf()).param("codigo", "K7QZ2M9XR4TP8B6A"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("FOTOCHECK VÁLIDO")))
                 .andExpect(content().string(containsString("Ana Pérez")));
@@ -118,7 +172,7 @@ class FotocheckVistaTest {
     @Test
     @WithMockUser(roles = "ADMINISTRADOR")
     void codigoDesconocidoSeMuestraComoNoValido() throws Exception {
-        when(fotocheckServicio.buscarPorCodigo(99L)).thenReturn(Optional.empty());
+        when(fotocheckServicio.buscarPorCodigo("99")).thenReturn(Optional.empty());
 
         mvc.perform(post("/fotocheck/admin/verificar").with(csrf()).param("codigo", "99"))
                 .andExpect(status().isOk())
@@ -127,11 +181,19 @@ class FotocheckVistaTest {
     }
 
     @Test
+    @WithMockUser(roles = "ADMINISTRADOR")
+    void adminNoPuedeObtenerElQrDeUnAsistente() throws Exception {
+        mvc.perform(get("/fotocheck/qr"))
+                .andExpect(status().isForbidden());
+        verify(fotocheckServicio, never()).generarFotocheck(any());
+    }
+
+    @Test
     @WithMockUser(roles = "ASISTENTE")
     void asistenteNoPuedeUsarLaVerificacionAdministrativa() throws Exception {
-        mvc.perform(post("/fotocheck/admin/verificar").with(csrf()).param("codigo", "12"))
+        mvc.perform(post("/fotocheck/admin/verificar").with(csrf()).param("codigo", "K7QZ2M9XR4TP8B6A"))
                 .andExpect(status().isForbidden());
-        verify(fotocheckServicio, never()).validarFotocheck(any());
+        verify(fotocheckServicio, never()).validarFotocheck(anyString());
     }
 
     @Test

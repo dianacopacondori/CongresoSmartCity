@@ -24,6 +24,9 @@ public interface FotocheckDAO extends JpaRepository<Fotocheck, Long> {
      */
     Optional<Fotocheck> findByCodigo(Long codigo);
 
+    /** Busca por el código público opaco impreso en la credencial y el QR. */
+    Optional<Fotocheck> findByCodigoPublico(String codigoPublico);
+
     /**
      * Busca el fotocheck asociado a un usuario específico.
      */

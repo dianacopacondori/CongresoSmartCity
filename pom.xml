@@ -102,6 +102,13 @@
             <version>5.2.5</version>
         </dependency>
 
+        <!-- Generación del QR del fotocheck (PNG en servidor, sin dependencias de cliente) -->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>3.5.3</version>
+        </dependency>
+
     </dependencies>
 
     <build>

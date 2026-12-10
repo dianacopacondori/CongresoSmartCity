@@ -10,6 +10,9 @@
       <form th:if="${asistente.estado.name() == 'ACTIVO'}" th:action="@{/asistentes/admin/suspender/{id}(id=${asistente.codigo})}" method="post" class="d-inline">
         <button class="btn btn-sm btn-outline-warning" type="submit">Suspender</button>
       </form>
+      <form th:if="${asistente.estado.name() == 'SUSPENDIDO'}" th:action="@{/asistentes/admin/reactivar/{id}(id=${asistente.codigo})}" method="post" class="d-inline">
+        <button class="btn btn-sm btn-outline-success" type="submit">Quitar suspensión</button>
+      </form>
       <form th:if="${asistente.estado.name() != 'ELIMINADO'}" th:action="@{/asistentes/admin/eliminar/{id}(id=${asistente.codigo})}" method="post" class="d-inline">
         <button class="btn btn-sm btn-outline-danger" type="submit" data-confirm="¿Dar de baja a este asistente?">Dar de baja</button>
       </form>

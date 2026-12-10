@@ -52,7 +52,7 @@ public class ConfiguracionSeguridad {
                 .requestMatchers("/actividades/inscribir/**").hasRole("ASISTENTE")
                 .requestMatchers("/inscripciones/agregar-actividad").hasRole("ASISTENTE")
                 .requestMatchers("/asistentes/mi-perfil", "/fotocheck/mi-fotocheck",
-                        "/fotocheck/descargar").hasRole("ASISTENTE")
+                        "/fotocheck/descargar", "/fotocheck/qr").hasRole("ASISTENTE")
                 .requestMatchers("/fotocheck/admin/**").hasRole("ADMINISTRADOR")
                 .requestMatchers("/pagos/nuevo", "/pagos/confirmacion", "/pagos/mis-pagos", "/pagos/abonar/**")
                     .hasRole("ASISTENTE")

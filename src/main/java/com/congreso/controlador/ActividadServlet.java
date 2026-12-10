@@ -12,7 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.security.Principal;
 import java.util.Set;
@@ -52,13 +54,14 @@ public class ActividadServlet {
         List<Actividad> actividades;
         try {
             actividades = sinFiltros
-                    ? actividadServicio.obtenerActividadesActivas()
-                    : actividadServicio.obtenerActividadesFiltradas(nombreFiltro, tipoFiltro, fecha);
+                    ? actividadServicio.obtenerActividadesInscribibles()
+                    : actividadServicio.obtenerActividadesInscribiblesFiltradas(nombreFiltro, tipoFiltro, fecha);
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
             actividades = List.of();
         }
         model.addAttribute("actividades", actividades);
+        model.addAttribute("hoy", LocalDate.now());
         model.addAttribute("nombreFiltro", nombreFiltro);
         model.addAttribute("tipoFiltro", tipoFiltro);
         model.addAttribute("fechaFiltro", fecha);
@@ -72,6 +75,18 @@ public class ActividadServlet {
         Set<Long> seleccionadas = inscripcion.map(i -> i.getActividades().stream()
                 .map(Actividad::getCodigo).collect(Collectors.toSet())).orElseGet(Set::of);
         model.addAttribute("actividadesSeleccionadas", seleccionadas);
+
+        // Cruces de horario con la agenda ya confirmada, para avisar en el modal.
+        Map<Long, List<Actividad>> crucesPorActividad = new HashMap<>();
+        if (inscripcion.isPresent()) {
+            for (Actividad candidata : actividades) {
+                List<Actividad> cruces = inscripcion.get().actividadesQueCruzanCon(candidata);
+                if (!cruces.isEmpty()) {
+                    crucesPorActividad.put(candidata.getCodigo(), cruces);
+                }
+            }
+        }
+        model.addAttribute("crucesPorActividad", crucesPorActividad);
         model.addAttribute("esAsistente", asistente);
         return "actividades";
     }

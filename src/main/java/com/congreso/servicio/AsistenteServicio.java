@@ -100,6 +100,23 @@ public class AsistenteServicio {
         return guardado;
     }
 
+    /** Reactiva a un asistente suspendido, sin alterar sus inscripciones ni pagos. */
+    public Asistente reactivarAsistente(Long codigo, String actor) {
+        Asistente asistente = asistenteDAO.findById(codigo)
+                .orElseThrow(() -> new IllegalArgumentException("Asistente no encontrado"));
+        if (asistente.getEstado() == EstadoUsuario.ELIMINADO) {
+            throw new IllegalStateException("No se puede reactivar un asistente dado de baja");
+        }
+        if (asistente.getEstado() == EstadoUsuario.ACTIVO) {
+            return asistente;
+        }
+        asistente.setEstado(EstadoUsuario.ACTIVO);
+        Asistente guardado = asistenteDAO.save(asistente);
+        RegistroAuditoria.registrar("REACTIVAR", "ASISTENTE", codigo, actor,
+                "estado=ACTIVO; pagos e inscripciones conservados");
+        return guardado;
+    }
+
     /**
      * Baja lógica: no elimina la fila ni sus pagos/inscripciones. La política de
      * devoluciones o liberación de cupos por baja de asistente sigue pendiente (D03).

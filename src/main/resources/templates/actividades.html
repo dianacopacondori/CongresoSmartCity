@@ -117,16 +117,17 @@
             </div>
             <div class="activity-card-footer">
               <span class="activity-date" th:text="${act.fecha}">2026-10-26</span>
-              <button th:if="${puedeInscribir}" type="button" class="btn btn-primary"
+              <button th:if="${puedeInscribir and !act.esPasada(hoy)}" type="button" class="btn btn-primary"
                       data-bs-toggle="modal" th:attr="data-bs-target=|#modal-inscripcion-${act.codigo}|"
                       th:disabled="${!act.hayCupoDisponible() or actividadesSeleccionadas.contains(act.codigo)}"
                       th:text="${actividadesSeleccionadas.contains(act.codigo) ? 'Ya inscrito' : (act.hayCupoDisponible() ? 'Inscribirme' : 'Cupo agotado')}">Inscribirme</button>
+              <span th:if="${puedeInscribir and act.esPasada(hoy)}" class="text-muted">Finalizada</span>
               <span th:if="${!puedeInscribir and !act.hayCupoDisponible()}" class="text-muted">Cupo agotado</span>
             </div>
           </div>
         </article>
 
-        <div th:if="${puedeInscribir}" class="modal fade js-modal-inscripcion"
+        <div th:if="${puedeInscribir and !act.esPasada(hoy)}" class="modal fade js-modal-inscripcion"
              th:id="|modal-inscripcion-${act.codigo}|" tabindex="-1"
              th:attr="aria-labelledby=|titulo-modal-${act.codigo}|,
                       data-fecha=${act.fecha},
@@ -140,6 +141,15 @@
               </div>
               <div class="modal-body">
                 <p class="text-muted">Revisa el resumen de la actividad antes de confirmar tu inscripción.</p>
+                <div class="alert alert-warning py-2"
+                     th:if="${crucesPorActividad.get(act.codigo) != null and !crucesPorActividad.get(act.codigo).isEmpty()}">
+                  <span class="fw-semibold">Esta actividad se cruza con otra que ya tienes en tu agenda:</span>
+                  <ul class="mb-1 ps-3">
+                    <li th:each="otra : ${crucesPorActividad.get(act.codigo)}"
+                        th:text="|${otra.titulo} — ${otra.fecha} ${otra.horarioInicio} - ${otra.horarioFin}|">Otra actividad</li>
+                  </ul>
+                  <small>No podrás confirmar esta inscripción hasta que elijas otra sesión.</small>
+                </div>
                 <dl class="row mb-3">
                   <dt class="col-sm-4">Actividad</dt>
                   <dd class="col-sm-8" th:text="${act.titulo}">Título</dd>

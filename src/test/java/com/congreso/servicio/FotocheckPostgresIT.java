@@ -51,6 +51,8 @@ class FotocheckPostgresIT {
         em.flush();
 
         assertEquals(codigoOriginal, renovado.getCodigo());
+        assertEquals(emitido.getCodigoPublico(), renovado.getCodigoPublico());
+        assertTrue(renovado.getCodigoPublico().matches("[A-Z0-9]{16}"));
         assertEquals(EstadoFotocheck.EMITIDO, renovado.getEstado());
         Long total = em.createQuery("SELECT COUNT(f) FROM Fotocheck f WHERE f.usuario = :u", Long.class)
                 .setParameter("u", asistente).getSingleResult();

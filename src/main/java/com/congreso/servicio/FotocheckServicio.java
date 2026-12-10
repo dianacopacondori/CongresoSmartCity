@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -43,6 +44,12 @@ public class FotocheckServicio {
         if (existente.isPresent()) {
             Fotocheck actual = existente.get();
             if (actual.getEstado() == EstadoFotocheck.EMITIDO) {
+                // Credenciales emitidas antes del token pueden no tenerlo: se completa
+                // y se guarda para que el QR y el PDF vuelvan a funcionar.
+                if (actual.getCodigoPublico() == null || actual.getCodigoPublico().isBlank()) {
+                    actual.asegurarCodigoPublico();
+                    return fotocheckDAO.save(actual);
+                }
                 return actual;
             }
             // La relación con el usuario es única: se rehabilita la misma fila en vez
@@ -52,6 +59,7 @@ public class FotocheckServicio {
             actual.setNombres(usuario.getNombres());
             actual.setApellidos(usuario.getApellidos());
             actual.setTipoUsuario(usuario.getRol());
+            actual.asegurarCodigoPublico();
             Fotocheck renovado = fotocheckDAO.save(actual);
             RegistroAuditoria.registrar("RENOVAR", "FOTOCHECK", renovado.getCodigo(),
                     usuario.getCorreo(), "mismo registro rehabilitado");
@@ -73,6 +81,25 @@ public class FotocheckServicio {
      */
     public Optional<Fotocheck> buscarPorCodigo(Long codigo) {
         return fotocheckDAO.findByCodigo(codigo);
+    }
+
+    /**
+     * Busca por código público opaco. Si el valor es numérico se interpreta como
+     * el código antiguo, para no invalidar credenciales ya emitidas.
+     */
+    public Optional<Fotocheck> buscarPorCodigo(String valor) {
+        if (valor == null || valor.isBlank()) {
+            return Optional.empty();
+        }
+        String normalizado = valor.trim().toUpperCase(Locale.ROOT);
+        if (normalizado.chars().allMatch(Character::isDigit)) {
+            try {
+                return buscarPorCodigo(Long.valueOf(normalizado));
+            } catch (NumberFormatException e) {
+                return Optional.empty();
+            }
+        }
+        return fotocheckDAO.findByCodigoPublico(normalizado);
     }
 
     /**
@@ -119,15 +146,11 @@ public class FotocheckServicio {
      * @param codigo el código del fotocheck
      * @return true si el fotocheck es válido y está emitido, false en caso contrario
      */
-    public boolean validarFotocheck(Long codigo) {
-        Optional<Fotocheck> fotocheckOpt = fotocheckDAO.findByCodigo(codigo);
-
-        if (fotocheckOpt.isPresent()) {
-            Fotocheck fotocheck = fotocheckOpt.get();
-            return fotocheck.getEstado() == EstadoFotocheck.EMITIDO;
-        }
-
-        return false;
+    /** Valida usando el código público (o el numérico antiguo si viniera en texto). */
+    public boolean validarFotocheck(String valor) {
+        return buscarPorCodigo(valor)
+                .map(fotocheck -> fotocheck.getEstado() == EstadoFotocheck.EMITIDO)
+                .orElse(false);
     }
 
     /**

@@ -71,6 +71,40 @@ class BajaAdministrativaVistaTest {
 
     @Test
     @WithMockUser(username = ADMIN, roles = "ADMINISTRADOR")
+    void reactivarAsistenteConPostYCsrfLlamaAlServicio() throws Exception {
+        mvc.perform(post("/asistentes/admin/reactivar/7").with(csrf()))
+                .andExpect(redirectedUrl("/asistentes/admin/listar"));
+        verify(asistenteServicio).reactivarAsistente(7L, ADMIN);
+    }
+
+    @Test
+    @WithMockUser(username = ADMIN, roles = "ADMINISTRADOR")
+    void reactivarAsistenteRequiereCsrfYNoFuncionaPorGet() throws Exception {
+        mvc.perform(post("/asistentes/admin/reactivar/7"))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/asistentes/admin/reactivar/7"))
+                .andExpect(status().isMethodNotAllowed());
+        verify(asistenteServicio, never()).reactivarAsistente(eq(7L), eq(ADMIN));
+    }
+
+    @Test
+    @WithMockUser(username = ADMIN, roles = "ADMINISTRADOR")
+    void listadoMuestraBotonParaQuitarSuspension() throws Exception {
+        Asistente suspendido = new Asistente();
+        suspendido.setCodigo(8L);
+        suspendido.setNombres("Ana");
+        suspendido.setApellidos("Pérez");
+        suspendido.setEstado(EstadoUsuario.SUSPENDIDO);
+        when(asistenteServicio.obtenerTodosLosAsistentes()).thenReturn(List.of(suspendido));
+
+        mvc.perform(get("/asistentes/admin/listar"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Quitar suspensión")))
+                .andExpect(content().string(containsString("action=\"/asistentes/admin/reactivar/8\"")));
+    }
+
+    @Test
+    @WithMockUser(username = ADMIN, roles = "ADMINISTRADOR")
     void cancelacionDeInscripcionYaNoFuncionaPorGet() throws Exception {
         mvc.perform(get("/inscripciones/admin/eliminar/11"))
                 .andExpect(status().isMethodNotAllowed());

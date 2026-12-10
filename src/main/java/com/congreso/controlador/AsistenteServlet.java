@@ -114,6 +114,25 @@ public class AsistenteServlet {
     }
 
     /**
+     * Quita la suspensión de un asistente (admin).
+     */
+    @PostMapping("/admin/reactivar/{id}")
+    public String reactivarAsistente(@PathVariable Long id, Principal principal,
+                                     RedirectAttributes redirectAttributes) {
+        try {
+            asistenteServicio.reactivarAsistente(id, principal == null ? null : principal.getName());
+            redirectAttributes.addFlashAttribute("mensaje", "Asistente reactivado");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        } catch (DataIntegrityViolationException e) {
+            LOG.warn("No se pudo reactivar al asistente {}", id, e);
+            redirectAttributes.addFlashAttribute("error",
+                    "No se pudo reactivar al asistente. Inténtalo nuevamente.");
+        }
+        return "redirect:/asistentes/admin/listar";
+    }
+
+    /**
      * Da de baja lógicamente a un asistente (admin), con POST y CSRF.
      */
     @PostMapping("/admin/eliminar/{id}")

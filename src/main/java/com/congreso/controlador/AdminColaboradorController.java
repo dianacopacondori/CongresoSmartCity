@@ -164,6 +164,21 @@ public class AdminColaboradorController {
         return "redirect:/admin/colaboradores";
     }
 
+    @PostMapping("/reactivar/{id}")
+    public String reactivar(@PathVariable Long id, Principal principal, RedirectAttributes redirect) {
+        try {
+            colaboradorServicio.reactivar(id, principal == null ? null : principal.getName());
+            redirect.addFlashAttribute("mensaje", "Colaborador reactivado");
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            redirect.addFlashAttribute("error", ex.getMessage());
+        } catch (DataIntegrityViolationException ex) {
+            LOG.warn("No se pudo reactivar al colaborador {}", id, ex);
+            redirect.addFlashAttribute("error",
+                    "No se pudo reactivar al colaborador. Inténtalo nuevamente.");
+        }
+        return "redirect:/admin/colaboradores";
+    }
+
     private Colaborador convertir(ColaboradorFormulario form, String contrasena) {
         RolUsuario tipo = RolUsuario.valueOf(form.getTipoColaborador());
         Colaborador colaborador = new Colaborador();

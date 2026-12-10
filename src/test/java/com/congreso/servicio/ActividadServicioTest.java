@@ -8,6 +8,7 @@ import com.congreso.modelo.Actividad;
 import com.congreso.modelo.Colaborador;
 import com.congreso.modelo.Ponencia;
 import com.congreso.modelo.Sala;
+import com.congreso.modelo.enums.EstadoActividad;
 import com.congreso.modelo.enums.RolUsuario;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -60,6 +61,32 @@ class ActividadServicioTest {
         assertEquals("Ciudad inteligente", actividad.getTitulo());
         assertEquals(sala, actividad.getSala());
         assertEquals(ponente, actividad.getPonente());
+    }
+
+    @Test
+    void catalogoInscribibleExcluyeActividadesPasadas() {
+        Ponencia pasada = new Ponencia();
+        pasada.setCodigo(1L);
+        pasada.setTitulo("Pasada");
+        pasada.setFecha(LocalDate.now().minusDays(1));
+        pasada.setCupo(10);
+        Ponencia futura = new Ponencia();
+        futura.setCodigo(2L);
+        futura.setTitulo("Futura");
+        futura.setFecha(LocalDate.now().plusDays(5));
+        futura.setCupo(10);
+        when(actividadDAO.findByEstado(EstadoActividad.ACTIVA)).thenReturn(List.of(pasada, futura));
+
+        assertEquals(List.of("Futura"), servicio.obtenerActividadesInscribibles().stream()
+                .map(Actividad::getTitulo).toList());
+        assertEquals(2, servicio.obtenerActividadesActivas().size(),
+                "El catálogo general del admin conserva las actividades pasadas");
+    }
+
+    @Test
+    void actividadSinFechaNoSeConsideraPasada() {
+        Ponencia sinFecha = new Ponencia();
+        org.junit.jupiter.api.Assertions.assertFalse(sinFecha.esPasada());
     }
 
     @Test

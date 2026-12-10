@@ -71,6 +71,23 @@ class ColaboradorServicioTest {
     }
 
     @Test
+    void reactivarColaboradorSuspendidoConservaActividades() {
+        Colaborador colaborador = colaborador();
+        colaborador.setEstado(EstadoUsuario.SUSPENDIDO);
+        Ponencia ponencia = new Ponencia();
+        ponencia.setPonente(colaborador);
+        colaborador.setPonencias(List.of(ponencia));
+        when(colaboradorDAO.findById(6L)).thenReturn(Optional.of(colaborador));
+        when(colaboradorDAO.saveAndFlush(colaborador)).thenReturn(colaborador);
+
+        Colaborador resultado = servicio.reactivar(6L, "admin@example.invalid");
+
+        assertEquals(EstadoUsuario.ACTIVO, resultado.getEstado());
+        assertEquals(1, resultado.getPonencias().size());
+        verify(colaboradorDAO, never()).delete(any(Colaborador.class));
+    }
+
+    @Test
     void noPermiteCambiarTipoSiConservaActividadesAsignadas() {
         Colaborador existente = colaborador();
         Ponencia ponencia = new Ponencia();

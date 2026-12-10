@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.zip.DeflaterOutputStream;
 
 /**
  * Generador de PDF válido sin dependencias externas: una página por bloque de líneas,
@@ -17,6 +18,11 @@ public final class GeneradorPdfSimple {
     }
 
     public static byte[] generar(List<String> lineas, int lineasPorPagina) {
+        return generar(lineas, lineasPorPagina, null);
+    }
+
+    /** Genera el PDF y, si se indica, incrusta una imagen RGB como XObject. */
+    public static byte[] generar(List<String> lineas, int lineasPorPagina, ImagenRgb imagen) {
         List<List<String>> paginas = new ArrayList<>();
         if (lineas.isEmpty()) {
             paginas.add(List.of("Sin resultados"));
@@ -28,6 +34,8 @@ public final class GeneradorPdfSimple {
 
         int numeroPaginas = paginas.size();
         int primerContenido = 4 + numeroPaginas;
+        int numeroImagen = 4 + 2 * numeroPaginas;
+        int totalObjetos = 3 + 2 * numeroPaginas + (imagen == null ? 0 : 1);
         ByteArrayOutputStream salida = new ByteArrayOutputStream();
         List<Integer> desplazamientos = new ArrayList<>();
 
@@ -44,10 +52,12 @@ public final class GeneradorPdfSimple {
             escribirObjeto(salida, desplazamientos, 3,
                     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>", null);
 
+            String recursos = "<< /Font << /F1 3 0 R >>"
+                    + (imagen == null ? "" : " /XObject << /Im0 " + numeroImagen + " 0 R >>") + " >>";
             for (int i = 0; i < numeroPaginas; i++) {
                 escribirObjeto(salida, desplazamientos, 4 + i,
                         "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
-                                + "/Resources << /Font << /F1 3 0 R >> >> /Contents " + (primerContenido + i) + " 0 R >>",
+                                + "/Resources " + recursos + " /Contents " + (primerContenido + i) + " 0 R >>",
                         null);
             }
 
@@ -57,13 +67,29 @@ public final class GeneradorPdfSimple {
                     contenido.append('(').append(escapar(linea)).append(") Tj T*\n");
                 }
                 contenido.append("ET\n");
+                if (imagen != null) {
+                    contenido.append("q 140 0 0 140 410 600 cm /Im0 Do Q\n");
+                }
                 byte[] bytesContenido = contenido.toString().getBytes(StandardCharsets.ISO_8859_1);
                 escribirObjeto(salida, desplazamientos, primerContenido + i,
                         "<< /Length " + bytesContenido.length + " >>\nstream", bytesContenido);
             }
 
+            if (imagen != null) {
+                ByteArrayOutputStream comprimido = new ByteArrayOutputStream();
+                try (DeflaterOutputStream deflater = new DeflaterOutputStream(comprimido)) {
+                    deflater.write(imagen.getPixeles());
+                }
+                byte[] bytesImagen = comprimido.toByteArray();
+                escribirObjeto(salida, desplazamientos, numeroImagen,
+                        "<< /Type /XObject /Subtype /Image /Width " + imagen.getAncho()
+                                + " /Height " + imagen.getAlto()
+                                + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode"
+                                + " /Length " + bytesImagen.length + " >>\nstream",
+                        bytesImagen);
+            }
+
             long inicioXref = salida.size();
-            int totalObjetos = 3 + 2 * numeroPaginas;
             salida.write(("xref\n0 " + (totalObjetos + 1) + "\n")
                     .getBytes(StandardCharsets.ISO_8859_1));
             salida.write("0000000000 65535 f \n".getBytes(StandardCharsets.ISO_8859_1));

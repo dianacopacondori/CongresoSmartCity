@@ -8,6 +8,7 @@ import com.congreso.modelo.Actividad;
 import com.congreso.modelo.Asistente;
 import com.congreso.modelo.Inscripcion;
 import com.congreso.modelo.Pago;
+import com.congreso.modelo.Ponencia;
 import com.congreso.modelo.enums.EstadoActividad;
 import com.congreso.modelo.enums.EstadoPago;
 import com.congreso.modelo.enums.ModalidadPago;
@@ -16,10 +17,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.access.AccessDeniedException;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 class InscripcionTitularidadTest {
@@ -108,6 +113,44 @@ class InscripcionTitularidadTest {
         assertThrows(IllegalStateException.class,
                 () -> servicio.inscribirActividad("propia@example.invalid", 10L, 30L));
         verify(inscripciones, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void detectaElCruceDeHorarioConActividadesYaInscritas() {
+        Ponencia yaInscrita = new Ponencia();
+        yaInscrita.setCodigo(31L);
+        yaInscrita.setTitulo("Movilidad urbana");
+        yaInscrita.setFecha(LocalDate.now().plusDays(2));
+        yaInscrita.setHorarioInicio(LocalTime.of(9, 0));
+        yaInscrita.setHorarioFin(LocalTime.of(11, 0));
+        inscripcion.getActividades().add(yaInscrita);
+
+        Ponencia candidata = new Ponencia();
+        candidata.setCodigo(30L);
+        candidata.setFecha(yaInscrita.getFecha());
+        candidata.setHorarioInicio(LocalTime.of(10, 0));
+        candidata.setHorarioFin(LocalTime.of(12, 0));
+
+        assertEquals(List.of(yaInscrita), inscripcion.actividadesQueCruzanCon(candidata));
+        assertTrue(inscripcion.validarCrucesHorario(candidata));
+    }
+
+    @Test
+    void actividadYaRealizadaNoSeAgrega() {
+        inscripcion.confirmar();
+        pagoCompleto();
+        Actividad actividad = mock(Actividad.class);
+        when(actividades.bloquearCodigo(30L)).thenReturn(Optional.of(30L));
+        when(actividad.getEstado()).thenReturn(EstadoActividad.ACTIVA);
+        when(actividad.esPasada()).thenReturn(true);
+        when(actividades.findById(30L)).thenReturn(Optional.of(actividad));
+
+        IllegalStateException error = assertThrows(IllegalStateException.class,
+                () -> servicio.inscribirActividad("propia@example.invalid", 10L, 30L));
+
+        assertEquals("No puedes inscribirte en una actividad que ya se realizó", error.getMessage());
+        verify(inscripciones, never()).saveAndFlush(any());
+        verify(actividad, never()).incrementarInscritos();
     }
 
     @Test
