@@ -53,10 +53,10 @@ class AsistenciaRegistroVistaTest {
                         .param("codigoAsistente", "1")
                         .param("codigoActividad", "2")
                         .param("mecanismoValidacion", "CODIGO")
-                        .param("codigoFotocheck", "3"))
+                        .param("codigoFotocheck", "K7QZ2M9XR4TP8B6A"))
                 .andExpect(redirectedUrl("/asistencias/registrar"))
                 .andExpect(flash().attribute("mensaje", "Asistencia registrada y verificada"));
-        verify(asistenciaServicio).registrarAsistencia(1L, 2L, "CODIGO", 3L, ADMIN);
+        verify(asistenciaServicio).registrarAsistencia(1L, 2L, "CODIGO", "K7QZ2M9XR4TP8B6A", ADMIN);
     }
 
     @Test

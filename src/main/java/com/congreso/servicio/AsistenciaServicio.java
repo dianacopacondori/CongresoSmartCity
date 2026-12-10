@@ -53,7 +53,7 @@ public class AsistenciaServicio {
 
     /** Firma anterior, mantenida para llamadas internas sin registrador ni credencial. */
     public Asistencia registrarAsistencia(Long codigoAsistente, Long codigoActividad, String mecanismoValidacion) {
-        return registrarAsistencia(codigoAsistente, codigoActividad, mecanismoValidacion, null, null);
+        return registrarAsistencia(codigoAsistente, codigoActividad, mecanismoValidacion, (String) null, null);
     }
 
     /**
@@ -61,7 +61,7 @@ public class AsistenciaServicio {
      * inscripción confirmada y pago completo, y si la credencial presentada es válida.
      */
     public Asistencia registrarAsistencia(Long codigoAsistente, Long codigoActividad,
-                                          String mecanismoValidacion, Long codigoFotocheck,
+                                          String mecanismoValidacion, String codigoFotocheck,
                                           String registradorCorreo) {
         Asistente asistente = asistenteDAO.findById(codigoAsistente)
                 .orElseThrow(() -> new IllegalArgumentException("Asistente no encontrado"));
@@ -127,7 +127,7 @@ public class AsistenciaServicio {
         }
     }
 
-    private String validarCredencial(String mecanismoValidacion, Long codigoFotocheck,
+    private String validarCredencial(String mecanismoValidacion, String codigoFotocheck,
                                      Asistente asistente, Usuario registrador) {
         String mecanismo = mecanismoValidacion == null ? "" : mecanismoValidacion.trim().toUpperCase(Locale.ROOT);
         if (mecanismo.equals("MANUAL")) {

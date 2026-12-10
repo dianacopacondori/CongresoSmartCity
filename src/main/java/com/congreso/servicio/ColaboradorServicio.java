@@ -107,6 +107,22 @@ public class ColaboradorServicio {
         return guardado;
     }
 
+    /** Quita la suspensión de un colaborador, conservando sus asignaciones. */
+    public Colaborador reactivar(Long codigo, String actor) {
+        Colaborador colaborador = buscarPorId(codigo);
+        if (colaborador.getEstado() == EstadoUsuario.ELIMINADO) {
+            throw new IllegalStateException("No se puede reactivar un colaborador dado de baja");
+        }
+        if (colaborador.getEstado() == EstadoUsuario.ACTIVO) {
+            return colaborador;
+        }
+        colaborador.setEstado(EstadoUsuario.ACTIVO);
+        Colaborador guardado = colaboradorDAO.saveAndFlush(colaborador);
+        RegistroAuditoria.registrar("REACTIVAR", "COLABORADOR", codigo, actor,
+                "estado=ACTIVO; ponencias y talleres conservados");
+        return guardado;
+    }
+
     public List<Colaborador> listarPonentes() {
         return colaboradorDAO.findByTipoColaboradorAndEstado(RolUsuario.PONENTE, EstadoUsuario.ACTIVO);
     }

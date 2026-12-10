@@ -100,3 +100,7 @@
 2026-11-29 16:27:11.767 | ANONIMO | accion=ANULAR entidad=FOTOCHECK id=5 actor=ana@example.invalid detalle=baja de credencial
 2026-11-29 16:27:11.771 | ANONIMO | accion=RENOVAR entidad=FOTOCHECK id=9 actor=ana@example.invalid detalle=mismo registro rehabilitado
 2026-11-29 16:27:11.773 | ANONIMO | accion=EMITIR entidad=FOTOCHECK id=null actor=ana@example.invalid detalle=primera emision
+2026-12-10 12:51:02.902 | ANONIMO | accion=SUSPENDER entidad=ASISTENTE id=24 actor=admin@test.com detalle=estado=SUSPENDIDO; pagos e inscripciones conservados
+2026-12-10 13:03:03.622 | ANONIMO | accion=REACTIVAR entidad=ASISTENTE id=24 actor=admin@test.com detalle=estado=ACTIVO; pagos e inscripciones conservados
+2026-12-10 13:07:45.730 | ANONIMO | accion=EMITIR entidad=FOTOCHECK id=8 actor=carlos.ramirez.asistente@example.com detalle=primera emision
+2026-12-10 13:09:49.428 | ANONIMO | accion=REGISTRAR entidad=ASISTENCIA id=5 actor=admin@test.com detalle=mecanismo=CODIGO

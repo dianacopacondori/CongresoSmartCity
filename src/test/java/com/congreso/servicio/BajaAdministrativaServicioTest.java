@@ -86,6 +86,30 @@ class BajaAdministrativaServicioTest {
     }
 
     @Test
+    void reactivarAsistenteSuspendidoRecuperaEstadoActivo() {
+        Asistente asistente = new Asistente();
+        asistente.setEstado(EstadoUsuario.SUSPENDIDO);
+        when(asistenteDAO.findById(8L)).thenReturn(Optional.of(asistente));
+
+        asistenteServicio.reactivarAsistente(8L, "admin@example.invalid");
+
+        assertEquals(EstadoUsuario.ACTIVO, asistente.getEstado());
+        verify(asistenteDAO).save(asistente);
+        verify(asistenteDAO, never()).deleteById(8L);
+    }
+
+    @Test
+    void noReactivarUnAsistenteDadoDeBaja() {
+        Asistente asistente = new Asistente();
+        asistente.setEstado(EstadoUsuario.ELIMINADO);
+        when(asistenteDAO.findById(9L)).thenReturn(Optional.of(asistente));
+
+        assertThrows(IllegalStateException.class,
+                () -> asistenteServicio.reactivarAsistente(9L, "admin@example.invalid"));
+        verify(asistenteDAO, never()).save(asistente);
+    }
+
+    @Test
     void suspensionNoPermiteReactivarUnAsistenteDadoDeBaja() {
         Asistente asistente = new Asistente();
         asistente.setEstado(EstadoUsuario.ELIMINADO);

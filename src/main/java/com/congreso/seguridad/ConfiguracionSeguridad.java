@@ -5,6 +5,8 @@ import com.congreso.modelo.Administrador;
 import com.congreso.modelo.Asistente;
 import com.congreso.modelo.Usuario;
 import com.congreso.modelo.enums.RolUsuario;
+import jakarta.servlet.SessionTrackingMode;
+import org.springframework.boot.web.servlet.ServletContextInitializer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.core.userdetails.User;
@@ -17,8 +19,17 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
 import org.springframework.security.web.header.writers.StaticHeadersWriter;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 
+import java.util.EnumSet;
+
 @Configuration
 public class ConfiguracionSeguridad {
+
+    /** Impide que el contenedor añada ;jsessionid a las URLs aunque cambie la configuración. */
+    @Bean
+    public ServletContextInitializer sessionTrackingModes() {
+        return servletContext -> servletContext.setSessionTrackingModes(
+                EnumSet.of(SessionTrackingMode.COOKIE));
+    }
 
     @Bean
     public UserDetailsService userDetailsService(UsuarioDAO usuarioDAO) {
@@ -52,7 +63,7 @@ public class ConfiguracionSeguridad {
                 .requestMatchers("/actividades/inscribir/**").hasRole("ASISTENTE")
                 .requestMatchers("/inscripciones/agregar-actividad").hasRole("ASISTENTE")
                 .requestMatchers("/asistentes/mi-perfil", "/fotocheck/mi-fotocheck",
-                        "/fotocheck/descargar").hasRole("ASISTENTE")
+                        "/fotocheck/descargar", "/fotocheck/qr").hasRole("ASISTENTE")
                 .requestMatchers("/fotocheck/admin/**").hasRole("ADMINISTRADOR")
                 .requestMatchers("/pagos/nuevo", "/pagos/confirmacion", "/pagos/mis-pagos", "/pagos/abonar/**")
                     .hasRole("ASISTENTE")

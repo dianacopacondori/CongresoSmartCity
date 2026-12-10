@@ -47,7 +47,7 @@ public class AsistenciaServlet {
     public String registrarAsistencia(@RequestParam Long codigoAsistente,
                                       @RequestParam Long codigoActividad,
                                       @RequestParam String mecanismoValidacion,
-                                      @RequestParam(required = false) Long codigoFotocheck,
+                                      @RequestParam(required = false) String codigoFotocheck,
                                       Principal principal,
                                       RedirectAttributes redirectAttributes) {
         try {

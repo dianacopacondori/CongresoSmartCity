@@ -7,6 +7,8 @@ import com.congreso.modelo.Usuario;
 import com.congreso.servicio.FotocheckServicio;
 import com.congreso.servicio.InscripcionServicio;
 import com.congreso.util.GeneradorPdfSimple;
+import com.congreso.util.GeneradorQr;
+import com.congreso.util.ImagenRgb;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -58,7 +60,7 @@ public class FotocheckController {
         List<String> lineas = List.of(
                 "CONGRESO INTERNACIONAL SMART CITY",
                 "FOTOCHECK DIGITAL",
-                "Codigo: " + fotocheck.getCodigo(),
+                "Codigo: " + fotocheck.getCodigoPublico(),
                 "Asistente: " + fotocheck.getNombres() + " " + fotocheck.getApellidos(),
                 "Rol: " + fotocheck.getTipoUsuario(),
                 "Emitido: " + fotocheck.getFechaEmision(),
@@ -68,9 +70,26 @@ public class FotocheckController {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_PDF);
         headers.setContentDisposition(ContentDisposition.attachment()
-                .filename("fotocheck_" + fotocheck.getCodigo() + ".pdf").build());
+                .filename("fotocheck_" + fotocheck.getCodigoPublico() + ".pdf").build());
         headers.setCacheControl("no-store, no-cache, must-revalidate");
-        return new ResponseEntity<>(GeneradorPdfSimple.generar(lineas, 52), headers, org.springframework.http.HttpStatus.OK);
+        ImagenRgb qr = GeneradorQr.generarRgb(fotocheck.getCodigoPublico());
+        return new ResponseEntity<>(GeneradorPdfSimple.generar(lineas, 52, qr), headers,
+                org.springframework.http.HttpStatus.OK);
+    }
+
+    /**
+     * QR del fotocheck para presentar en el control de asistencia.
+     * Se sirve como PNG en memoria y nunca se almacena ni se cachea.
+     */
+    @GetMapping(value = "/qr", produces = MediaType.IMAGE_PNG_VALUE)
+    public ResponseEntity<byte[]> qr(Principal principal) {
+        Fotocheck fotocheck = emitirPara(principal);
+        byte[] imagen = GeneradorQr.generarPng(fotocheck.getCodigoPublico());
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.IMAGE_PNG);
+        headers.setCacheControl("no-store, no-cache, must-revalidate");
+        return new ResponseEntity<>(imagen, headers, org.springframework.http.HttpStatus.OK);
     }
 
     @GetMapping("/admin/verificar")
@@ -79,7 +98,7 @@ public class FotocheckController {
     }
 
     @PostMapping("/admin/verificar")
-    public String verificar(@RequestParam Long codigo, Model model) {
+    public String verificar(@RequestParam String codigo, Model model) {
         Optional<Fotocheck> fotocheck = fotocheckServicio.buscarPorCodigo(codigo);
         boolean valido = fotocheck.isPresent() && fotocheckServicio.validarFotocheck(codigo);
         model.addAttribute("codigoConsultado", codigo);

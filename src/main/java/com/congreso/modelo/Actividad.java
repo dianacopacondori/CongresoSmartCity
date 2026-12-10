@@ -181,17 +181,35 @@ public abstract class Actividad {
     }
 
     /**
+     * Indica si la sesión ya se realizó respecto de una fecha de referencia.
+     * Es nulo-seguro: una actividad sin fecha no se considera pasada.
+     */
+    public boolean esPasada(LocalDate hoy) {
+        return fecha != null && hoy != null && fecha.isBefore(hoy);
+    }
+
+    /** Indica si la sesión ya se realizó respecto del día actual. */
+    public boolean esPasada() {
+        return esPasada(LocalDate.now());
+    }
+
+    /**
      * Verifica si la actividad cruza horario con otra actividad.
      *
      * @param otra la otra actividad a comparar
      * @return true si hay cruce de horario, false en caso contrario
      */
     public boolean cruzaHorarioCon(Actividad otra) {
-        if (!this.fecha.equals(otra.fecha)) {
+        if (otra == null || fecha == null || otra.getFecha() == null
+                || horarioInicio == null || horarioFin == null
+                || otra.getHorarioInicio() == null || otra.getHorarioFin() == null) {
             return false;
         }
-        return this.horarioInicio.isBefore(otra.horarioFin) &&
-                this.horarioFin.isAfter(otra.horarioInicio);
+        if (!fecha.equals(otra.getFecha())) {
+            return false;
+        }
+        return horarioInicio.isBefore(otra.getHorarioFin()) &&
+                horarioFin.isAfter(otra.getHorarioInicio());
     }
 
     /**

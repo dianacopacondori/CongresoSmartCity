@@ -62,6 +62,7 @@ class CabecerasSeguridadTest {
     @BeforeEach
     void prepararDatosPublicos() {
         when(actividadServicio.obtenerActividadesActivas()).thenReturn(List.of());
+        when(actividadServicio.obtenerActividadesInscribibles()).thenReturn(List.of());
         when(colaboradorServicio.listarPonentes()).thenReturn(List.of());
     }
 

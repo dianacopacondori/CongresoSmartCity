@@ -18,6 +18,8 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -44,7 +46,7 @@ class ActividadInscripcionVistaTest {
     @WithMockUser(username = "ana@example.invalid", roles = "ASISTENTE")
     void formularioInscribirmeSoloSiTieneInscripcionPagada() throws Exception {
         Ponencia actividad = actividad();
-        when(actividades.obtenerActividadesActivas()).thenReturn(List.of(actividad));
+        when(actividades.obtenerActividadesInscribibles()).thenReturn(List.of(actividad));
         Asistente asistente = new Asistente();
         Inscripcion inscripcion = new Inscripcion(asistente, "Estudiante");
         when(inscripciones.inscripcionDisponible("ana@example.invalid")).thenReturn(Optional.of(inscripcion));
@@ -70,8 +72,52 @@ class ActividadInscripcionVistaTest {
     }
 
     @Test
+    @WithMockUser(username = "ana@example.invalid", roles = "ASISTENTE")
+    void actividadPasadaNoMuestraFormularioDeInscripcion() throws Exception {
+        Ponencia pasada = actividad();
+        pasada.setFecha(LocalDate.now().minusDays(1));
+        when(actividades.obtenerActividadesInscribibles()).thenReturn(List.of(pasada));
+        Asistente asistente = new Asistente();
+        Inscripcion inscripcion = new Inscripcion(asistente, "Estudiante");
+        when(inscripciones.inscripcionDisponible("ana@example.invalid")).thenReturn(Optional.of(inscripcion));
+
+        mvc.perform(get("/actividades"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("action=\"/actividades/inscribir/30\""))))
+                .andExpect(content().string(containsString("Finalizada")));
+    }
+
+    @Test
+    @WithMockUser(username = "ana@example.invalid", roles = "ASISTENTE")
+    void modalMuestraElCruceDeHorarioConOtraActividadInscrita() throws Exception {
+        Ponencia candidata = actividad();
+        LocalDate fecha = LocalDate.now().plusDays(3);
+        candidata.setFecha(fecha);
+        candidata.setHorarioInicio(LocalTime.of(10, 0));
+        candidata.setHorarioFin(LocalTime.of(11, 0));
+        when(actividades.obtenerActividadesInscribibles()).thenReturn(List.of(candidata));
+
+        Asistente asistente = new Asistente();
+        Inscripcion inscripcion = new Inscripcion(asistente, "Estudiante");
+        Ponencia yaInscrita = new Ponencia();
+        yaInscrita.setCodigo(31L);
+        yaInscrita.setTitulo("Taller de sensores");
+        yaInscrita.setFecha(fecha);
+        yaInscrita.setHorarioInicio(LocalTime.of(9, 30));
+        yaInscrita.setHorarioFin(LocalTime.of(11, 30));
+        inscripcion.getActividades().add(yaInscrita);
+        when(inscripciones.inscripcionDisponible("ana@example.invalid")).thenReturn(Optional.of(inscripcion));
+
+        mvc.perform(get("/actividades"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(
+                        "Esta actividad se cruza con otra que ya tienes en tu agenda")))
+                .andExpect(content().string(containsString("Taller de sensores")));
+    }
+
+    @Test
     void visitanteNoPuedeEnviarInscripcion() throws Exception {
-        when(actividades.obtenerActividadesActivas()).thenReturn(List.of(actividad()));
+        when(actividades.obtenerActividadesInscribibles()).thenReturn(List.of(actividad()));
         mvc.perform(get("/actividades"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(not(containsString("action=\"/actividades/inscribir/30\""))));

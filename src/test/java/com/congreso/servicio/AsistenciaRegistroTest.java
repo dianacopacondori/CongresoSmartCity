@@ -70,6 +70,7 @@ class AsistenciaRegistroTest {
         inscripcion.getActividades().add(actividad);
         fotocheck = new Fotocheck(asistente);
         fotocheck.setCodigo(3L);
+        fotocheck.setCodigoPublico("K7QZ2M9XR4TP8B6A");
         Administrador admin = new Administrador();
         admin.setCorreo(ADMIN);
         admin.setRol(RolUsuario.ADMINISTRADOR);
@@ -78,15 +79,15 @@ class AsistenciaRegistroTest {
         when(actividadDAO.findById(2L)).thenReturn(Optional.of(actividad));
         when(inscripcionServicio.inscripcionDisponible(asistente.getCorreo())).thenReturn(Optional.of(inscripcion));
         when(usuarioDAO.findByCorreo(ADMIN)).thenReturn(Optional.of(admin));
-        when(fotocheckServicio.buscarPorCodigo(3L)).thenReturn(Optional.of(fotocheck));
-        when(fotocheckServicio.validarFotocheck(3L)).thenReturn(true);
+        when(fotocheckServicio.buscarPorCodigo("K7QZ2M9XR4TP8B6A")).thenReturn(Optional.of(fotocheck));
+        when(fotocheckServicio.validarFotocheck("K7QZ2M9XR4TP8B6A")).thenReturn(true);
         when(asistenciaDAO.findByAsistenteAndActividad(asistente, actividad)).thenReturn(Optional.empty());
         when(asistenciaDAO.saveAndFlush(any())).thenAnswer(inv -> inv.getArgument(0));
     }
 
     @Test
     void codigoValidoRegistraAsistenciaConFechaDeLaActividadYRegistrador() {
-        Asistencia registrada = servicio.registrarAsistencia(1L, 2L, "codigo", 3L, ADMIN);
+        Asistencia registrada = servicio.registrarAsistencia(1L, 2L, "codigo", "K7QZ2M9XR4TP8B6A", ADMIN);
 
         assertEquals(EstadoAsistencia.PRESENTE, registrada.getEstado());
         assertEquals("CODIGO", registrada.getMecanismoValidacion());
@@ -129,9 +130,9 @@ class AsistenciaRegistroTest {
     void credencialInvalidaNoRegistra() {
         assertThrows(IllegalArgumentException.class,
                 () -> servicio.registrarAsistencia(1L, 2L, "QR", null, ADMIN));
-        when(fotocheckServicio.validarFotocheck(3L)).thenReturn(false);
+        when(fotocheckServicio.validarFotocheck("K7QZ2M9XR4TP8B6A")).thenReturn(false);
         assertThrows(IllegalStateException.class,
-                () -> servicio.registrarAsistencia(1L, 2L, "QR", 3L, ADMIN));
+                () -> servicio.registrarAsistencia(1L, 2L, "QR", "K7QZ2M9XR4TP8B6A", ADMIN));
         verify(asistenciaDAO, never()).saveAndFlush(any());
     }
 
@@ -141,11 +142,12 @@ class AsistenciaRegistroTest {
         otro.setCodigo(8L);
         Fotocheck ajeno = new Fotocheck(otro);
         ajeno.setCodigo(4L);
-        when(fotocheckServicio.buscarPorCodigo(4L)).thenReturn(Optional.of(ajeno));
-        when(fotocheckServicio.validarFotocheck(4L)).thenReturn(true);
+        ajeno.setCodigoPublico("B8N4P6R2T9X7M3QZ");
+        when(fotocheckServicio.buscarPorCodigo("B8N4P6R2T9X7M3QZ")).thenReturn(Optional.of(ajeno));
+        when(fotocheckServicio.validarFotocheck("B8N4P6R2T9X7M3QZ")).thenReturn(true);
 
         assertThrows(IllegalStateException.class,
-                () -> servicio.registrarAsistencia(1L, 2L, "CODIGO", 4L, ADMIN));
+                () -> servicio.registrarAsistencia(1L, 2L, "CODIGO", "B8N4P6R2T9X7M3QZ", ADMIN));
         verify(asistenciaDAO, never()).saveAndFlush(any());
     }
 

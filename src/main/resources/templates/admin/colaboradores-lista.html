@@ -70,6 +70,10 @@
             <td class="d-flex gap-2">
               <a class="btn btn-sm btn-outline-primary"
                  th:href="@{/admin/colaboradores/editar/{id}(id=${colaborador.codigo})}">Editar</a>
+              <form th:if="${colaborador.estado.name() == 'SUSPENDIDO'}"
+                    th:action="@{/admin/colaboradores/reactivar/{id}(id=${colaborador.codigo})}" method="post">
+                <button class="btn btn-sm btn-outline-success" type="submit">Quitar suspensión</button>
+              </form>
               <form th:if="${colaborador.estado.name() != 'ELIMINADO'}"
                     th:action="@{/admin/colaboradores/eliminar/{id}(id=${colaborador.codigo})}" method="post">
                 <button class="btn btn-sm btn-outline-danger" type="submit">Dar de baja</button>

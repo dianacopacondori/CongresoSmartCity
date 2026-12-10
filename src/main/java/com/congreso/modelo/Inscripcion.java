@@ -92,10 +92,17 @@ public class Inscripcion {
     }
 
     public boolean validarCrucesHorario(Actividad nueva) {
-        for (Actividad a : actividades) {
-            if (a.cruzaHorarioCon(nueva)) return true;
+        return !actividadesQueCruzanCon(nueva).isEmpty();
+    }
+
+    /** Actividades ya inscritas cuyo horario se superpone con la sesión indicada. */
+    public List<Actividad> actividadesQueCruzanCon(Actividad nueva) {
+        if (nueva == null) {
+            return List.of();
         }
-        return false;
+        return actividades.stream()
+                .filter(a -> a != null && a.cruzaHorarioCon(nueva))
+                .toList();
     }
 
     public void confirmar() {

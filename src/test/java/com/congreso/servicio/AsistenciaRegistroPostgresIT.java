@@ -108,7 +108,7 @@ class AsistenciaRegistroPostgresIT {
 
         Asistencia registrada = servicio.registrarAsistencia(
                 asistente.getCodigo(), actividad.getCodigo(), "CODIGO",
-                fotocheck.getCodigo(), admin.getCorreo());
+                fotocheck.getCodigoPublico(), admin.getCorreo());
         em.flush();
 
         assertEquals(actividad.getFecha(), registrada.getFecha());

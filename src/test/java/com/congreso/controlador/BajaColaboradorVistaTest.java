@@ -44,6 +44,27 @@ class BajaColaboradorVistaTest {
 
     @Test
     @WithMockUser(username = ADMIN, roles = "ADMINISTRADOR")
+    void reactivarConPostYCsrfLlamaAlServicio() throws Exception {
+        mvc.perform(post("/admin/colaboradores/reactivar/4").with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/admin/colaboradores"))
+                .andExpect(flash().attributeExists("mensaje"));
+
+        verify(colaboradorServicio).reactivar(4L, ADMIN);
+    }
+
+    @Test
+    @WithMockUser(username = ADMIN, roles = "ADMINISTRADOR")
+    void reactivarRequiereCsrf() throws Exception {
+        mvc.perform(post("/admin/colaboradores/reactivar/4"))
+                .andExpect(status().isForbidden());
+
+        verify(colaboradorServicio, never()).reactivar(org.mockito.ArgumentMatchers.anyLong(),
+                org.mockito.ArgumentMatchers.anyString());
+    }
+
+    @Test
+    @WithMockUser(username = ADMIN, roles = "ADMINISTRADOR")
     void bajaPorGetNoEstaPermitida() throws Exception {
         mvc.perform(get("/admin/colaboradores/eliminar/4"))
                 .andExpect(status().isMethodNotAllowed());

@@ -51,7 +51,7 @@ class ActividadFiltrosVistaTest {
         ponente.setNombres("Ana");
         ponente.setApellidos("Pérez");
         ponencia.setPonente(ponente);
-        when(actividades.obtenerActividadesFiltradas("movilidad", "PONENCIA", FECHA))
+        when(actividades.obtenerActividadesInscribiblesFiltradas("movilidad", "PONENCIA", FECHA))
                 .thenReturn(List.of(ponencia));
 
         mvc.perform(get("/actividades")
@@ -69,7 +69,7 @@ class ActividadFiltrosVistaTest {
 
     @Test
     void sinResultadosMuestraEstadoVacioDeFiltros() throws Exception {
-        when(actividades.obtenerActividadesFiltradas(any(), any(), any())).thenReturn(List.of());
+        when(actividades.obtenerActividadesInscribiblesFiltradas(any(), any(), any())).thenReturn(List.of());
 
         mvc.perform(get("/actividades").param("nombre", "inexistente"))
                 .andExpect(status().isOk())
@@ -79,7 +79,7 @@ class ActividadFiltrosVistaTest {
 
     @Test
     void tipoInvalidoMuestraErrorSinFallo500() throws Exception {
-        when(actividades.obtenerActividadesFiltradas(eq(""), eq("OTRO"), any()))
+        when(actividades.obtenerActividadesInscribiblesFiltradas(eq(""), eq("OTRO"), any()))
                 .thenThrow(new IllegalArgumentException("Tipo de actividad no válido"));
 
         mvc.perform(get("/actividades").param("tipo", "OTRO"))
@@ -89,7 +89,7 @@ class ActividadFiltrosVistaTest {
 
     @Test
     void catalogoEsPublico() throws Exception {
-        when(actividades.obtenerActividadesActivas()).thenReturn(List.of());
+        when(actividades.obtenerActividadesInscribibles()).thenReturn(List.of());
 
         mvc.perform(get("/actividades"))
                 .andExpect(status().isOk())

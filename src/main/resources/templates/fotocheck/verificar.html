@@ -12,15 +12,16 @@
   <h1>Verificar fotocheck</h1>
   <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
   <form th:action="@{/fotocheck/admin/verificar}" method="post" class="card p-4 mb-3">
-    <label class="form-label" for="codigo">Código del fotocheck</label>
-    <input id="codigo" name="codigo" type="number" min="1" class="form-control mb-3" required th:value="${codigoConsultado}">
+    <label class="form-label" for="codigo">Código público del fotocheck (16 caracteres)</label>
+    <input id="codigo" name="codigo" type="text" maxlength="16" pattern="[A-Za-z0-9]+"
+           class="form-control mb-3" required th:value="${codigoConsultado}">
     <button class="btn btn-primary" type="submit">Verificar</button>
   </form>
   <div th:if="${codigoConsultado != null}" class="alert" th:classappend="${valido} ? 'alert-success' : 'alert-danger'">
     <span th:text="${valido} ? 'FOTOCHECK VÁLIDO' : 'FOTOCHECK NO VÁLIDO'">Resultado</span>
   </div>
   <div th:if="${valido and fotocheck != null}" class="card p-4">
-    <p><strong>Código:</strong> <span th:text="${fotocheck.codigo}">1</span></p>
+    <p><strong>Código público:</strong> <span th:text="${fotocheck.codigoPublico}">K7QZ2M9XR4TP8B6A</span></p>
     <p><strong>Asistente:</strong> <span th:text="|${fotocheck.nombres} ${fotocheck.apellidos}|">Nombre</span></p>
     <p><strong>Rol:</strong> <span th:text="${fotocheck.tipoUsuario}">ASISTENTE</span></p>
     <p><strong>Emitido:</strong> <span th:text="${fotocheck.fechaEmision}">2026-11-22</span></p>

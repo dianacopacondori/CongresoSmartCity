@@ -14,13 +14,17 @@
   <div th:if="${error}" class="alert alert-warning" role="alert" th:text="${error}"></div>
 
   <div th:if="${fotocheck != null}" class="card p-4 mt-3">
-    <h2 th:text="|Código ${fotocheck.codigo}|">Código</h2>
+    <h2 th:text="|Código ${fotocheck.codigoPublico}|">Código</h2>
+    <div class="my-3">
+      <img th:src="@{/fotocheck/qr}" alt="Código QR del fotocheck"
+           width="180" height="180" class="border rounded p-1 bg-white">
+    </div>
     <p><strong>Asistente:</strong> <span th:text="|${fotocheck.nombres} ${fotocheck.apellidos}|">Nombre</span></p>
     <p><strong>Rol:</strong> <span th:text="${fotocheck.tipoUsuario}">ASISTENTE</span></p>
     <p><strong>Fecha de emisión:</strong> <span th:text="${fotocheck.fechaEmision}">2026-11-22</span></p>
     <p><strong>Estado:</strong> <span th:text="${fotocheck.estado}">EMITIDO</span></p>
     <a class="btn btn-primary" th:href="@{/fotocheck/descargar}">Descargar PDF</a>
-    <p class="text-muted mt-3">Presente este código en el control de asistencia.</p>
+    <p class="text-muted mt-3">Presente este QR en el control de asistencia; al escanearlo se obtiene su código público de 16 caracteres, que también puede escribir manualmente.</p>
   </div>
 
   <p class="mt-3" th:if="${fotocheck == null}">

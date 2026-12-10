@@ -136,6 +136,23 @@ public class ActividadServicio {
     }
 
     /**
+     * Catálogo de sesiones en las que todavía se puede inscribir: activas,
+     * con cupo y cuya fecha no sea anterior a hoy. Las actividades pasadas se
+     * conservan para el historial, los reportes y la agenda del asistente.
+     */
+    public List<Actividad> obtenerActividadesInscribibles() {
+        return actividadDAO.findByEstado(EstadoActividad.ACTIVA).stream()
+                .filter(actividad -> !actividad.esPasada())
+                .filter(Actividad::hayCupoDisponible)
+                .toList();
+    }
+
+    /** Versión filtrada del catálogo inscribible (sin incluir sesiones pasadas). */
+    public List<Actividad> obtenerActividadesInscribiblesFiltradas(String nombre, String tipo, LocalDate fecha) {
+        return filtrar(obtenerActividadesInscribibles(), nombre, tipo, fecha);
+    }
+
+    /**
      * Catálogo público filtrado. Parte siempre de actividades ACTIVAS con cupo,
      * de modo que ningún filtro pueda mostrar sesiones no disponibles.
      *
@@ -144,10 +161,14 @@ public class ActividadServicio {
      * @param fecha  fecha exacta de la sesión (opcional)
      */
     public List<Actividad> obtenerActividadesFiltradas(String nombre, String tipo, LocalDate fecha) {
+        return filtrar(obtenerActividadesActivas(), nombre, tipo, fecha);
+    }
+
+    private List<Actividad> filtrar(List<Actividad> actividades, String nombre, String tipo, LocalDate fecha) {
         String texto = nombre == null ? "" : nombre.trim().toLowerCase(Locale.ROOT);
         String tipoNormalizado = normalizarTipo(tipo);
 
-        return obtenerActividadesActivas().stream()
+        return actividades.stream()
                 .filter(actividad -> texto.isEmpty() || (actividad.getTitulo() != null
                         && actividad.getTitulo().toLowerCase(Locale.ROOT).contains(texto)))
                 .filter(actividad -> tipoNormalizado.isEmpty()
