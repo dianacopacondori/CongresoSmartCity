@@ -109,6 +109,13 @@
             <version>3.5.3</version>
         </dependency>
 
+        <!-- Reportes PDF con tablas, cabeceras y paginación -->
+        <dependency>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+            <version>2.4.1</version>
+        </dependency>
+
     </dependencies>
 
     <build>

@@ -58,6 +58,12 @@ class ConfiguracionSecretoTest {
     }
 
     @Test
+    void laSesionNoSeRastreaPorLaUrl() throws IOException {
+        Properties properties = propiedades();
+        assertEquals("cookie", properties.getProperty("server.servlet.session.tracking-modes"));
+    }
+
+    @Test
     void lasCredencialesSmtpSonExternalizadas() throws IOException {
         Properties properties = propiedades();
 

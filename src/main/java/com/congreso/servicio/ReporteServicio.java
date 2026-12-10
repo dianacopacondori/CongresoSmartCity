@@ -16,7 +16,7 @@ import com.congreso.modelo.Taller;
 import com.congreso.modelo.Usuario;
 import com.congreso.modelo.enums.RolUsuario;
 import com.congreso.modelo.enums.TipoReporte;
-import com.congreso.util.GeneradorPdfSimple;
+import com.congreso.util.GeneradorPdfReportes;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -40,7 +40,6 @@ import java.util.Set;
 @Transactional
 public class ReporteServicio {
 
-    private static final int LINEAS_POR_PAGINA = 52;
 
     private final AsistenciaDAO asistenciaDAO;
     private final PagoDAO pagoDAO;
@@ -278,42 +277,36 @@ public class ReporteServicio {
         return indice + 1;
     }
 
-    /**
-     * Genera un PDF válido sin añadir dependencias: una página por bloque de líneas,
-     * fuente Helvetica estándar y codificación Latin-1.
-     */
+    /** Genera el reporte como PDF con tabla de columnas, cabecera y páginas numeradas. */
     public byte[] exportarReportePDF(Reporte reporte) {
-        List<String> lineas = new ArrayList<>();
-        lineas.add("Reporte: " + reporte.getTipo());
-        lineas.add("Generado: " + reporte.getFechaGeneracion());
-        lineas.add("Filtros: " + (reporte.getFiltros() == null ? "ninguno" : reporte.getFiltros()));
-        lineas.add("");
-        if (reporte.getResultados() == null || reporte.getResultados().isEmpty()) {
-            lineas.add("No se encontraron resultados.");
-        } else {
-            lineas.addAll(reporte.getResultados());
+        List<List<String>> filas = new ArrayList<>();
+        if (reporte.getResultados() != null) {
+            for (String linea : reporte.getResultados()) {
+                filas.add(dividirCsv(linea == null ? "" : linea));
+            }
         }
 
-        List<String> lineasAjustadas = new ArrayList<>();
-        for (String linea : lineas) {
-            lineasAjustadas.addAll(ajustarLinea(linea, 90));
-        }
-        return GeneradorPdfSimple.generar(lineasAjustadas, LINEAS_POR_PAGINA);
+        return GeneradorPdfReportes.generar(
+                "Reporte: " + reporte.getTipo(),
+                String.valueOf(reporte.getFechaGeneracion()),
+                reporte.getFiltros(),
+                cabecerasPdf(reporte.getTipo()),
+                filas);
     }
 
-    /** Divide líneas largas en palabras para que no se salgan del ancho de la página. */
-    private List<String> ajustarLinea(String linea, int ancho) {
-        String texto = linea == null ? "" : linea;
-        if (texto.length() <= ancho) return List.of(texto);
-        List<String> partes = new ArrayList<>();
-        String restante = texto;
-        while (restante.length() > ancho) {
-            int corte = restante.lastIndexOf(' ', ancho);
-            if (corte <= 0) corte = ancho;
-            partes.add(restante.substring(0, corte));
-            restante = restante.substring(corte).trim();
+    private List<String> cabecerasPdf(TipoReporte tipo) {
+        if (tipo == null) {
+            return List.of("Dato");
         }
-        if (!restante.isEmpty()) partes.add(restante);
-        return partes;
+        return switch (tipo) {
+            case ASISTENTES, PONENTES, COLABORADORES -> List.of(
+                    "Código", "Nombres", "Apellidos", "Correo", "Rol", "Estado", "Fecha creación");
+            case PAGOS -> List.of(
+                    "Código", "Fecha", "Importe", "Saldo", "Estado", "Modalidad", "Inscripción", "Asistente");
+            case ACTIVIDADES -> List.of(
+                    "Código", "Título", "Fecha", "Inicio", "Fin", "Inscritos", "Cupo", "Estado", "Sala");
+            case ASISTENCIAS -> List.of(
+                    "Código", "Fecha", "Hora", "Mecanismo", "Estado", "Actividad", "Título", "Asistente");
+        };
     }
 }
